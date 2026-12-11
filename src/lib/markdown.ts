@@ -35,8 +35,12 @@ export function renderArticle(md: string) {
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;");
-        const label = lang ? `<span class="code-lang">${lang}</span>` : "";
-        return `<figure class="code">${label}<pre><code class="language-${lang ?? "text"}">${esc}</code></pre></figure>\n`;
+        // Terminal transcripts with box-drawing characters need a font that has those glyphs at the same width,
+        // and no language label over their top border.
+        const isTty = /[\u2500-\u257F]/.test(text);
+        const tty = isTty ? ' class="tty"' : "";
+        const label = lang && !isTty ? `<span class="code-lang">${lang}</span>` : "";
+        return `<figure class="code">${label}<pre${tty}><code class="language-${lang ?? "text"}">${esc}</code></pre></figure>\n`;
       },
     },
   });

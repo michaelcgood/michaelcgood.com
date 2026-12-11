@@ -5,6 +5,7 @@ import {
   pillars,
   links,
   nccoe,
+  guardrails,
   raivana,
   patent,
   career,
@@ -82,7 +83,16 @@ export default function Home() {
             eyebrow="Research & open-source proof"
             title="Published, reproducible, inspectable"
           />
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
+          <div className="mt-12 grid gap-5 md:grid-cols-2">
+            <Card
+              href={guardrails.path}
+              kicker={`OWASP ASI02 · ASI03 · ${guardrails.dateDisplay}`}
+              title="Deterministic guardrails at the MCP tool-call boundary"
+              cta="Read the article"
+            >
+              A policy enforcement point that decides each agent tool call from identity, destination
+              and session taint. Same injected agent: 3 records exfiltrated without it, 0 with it.
+            </Card>
             <Card
               href={nccoe.path}
               kicker={`NIST NCCoE · ${nccoe.dateDisplay}`}

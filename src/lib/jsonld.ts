@@ -4,6 +4,7 @@ import {
   sameAs,
   patent,
   nccoe,
+  guardrails,
   standards,
   HEADSHOT,
 } from "@/content/site";
@@ -99,6 +100,39 @@ export function techArticleLd() {
       "@type": "MediaObject",
       encodingFormat: "text/markdown",
       contentUrl: `${SITE_URL}/research/nist-nccoe-agent-identity.md`,
+    },
+  };
+}
+
+export function guardrailsArticleLd() {
+  const url = `${SITE_URL}${guardrails.path}`;
+  return {
+    "@type": "TechArticle",
+    "@id": `${url}#article`,
+    headline: guardrails.shortTitle,
+    name: guardrails.title,
+    alternativeHeadline: guardrails.subtitle,
+    description: guardrails.abstract,
+    abstract: guardrails.abstract,
+    url,
+    mainEntityOfPage: url,
+    datePublished: guardrails.date,
+    dateModified: guardrails.date,
+    inLanguage: "en-US",
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": PERSON_ID },
+    isPartOf: { "@id": WEBSITE_ID },
+    keywords: guardrails.keywords.join(", "),
+    about: [
+      { "@type": "Thing", name: "Model Context Protocol (MCP) security" },
+      { "@type": "Thing", name: "AI agent authorization" },
+      { "@type": "Thing", name: "Prompt injection" },
+    ],
+    citation: guardrails.citations,
+    encoding: {
+      "@type": "MediaObject",
+      encodingFormat: "text/markdown",
+      contentUrl: `${SITE_URL}${guardrails.mdPath}`,
     },
   };
 }

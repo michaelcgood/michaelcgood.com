@@ -15,6 +15,11 @@ export const ogCards = {
     title: "Per-call authorization for AI agents: sponsor binding, session taint, verified policy-as-code",
     alt: "NIST NCCoE technical comment on AI agent identity and authorization by Michael Good",
   },
+  guardrails: {
+    kicker: "OWASP ASI02 · ASI03 · MCP security",
+    title: "Deterministic guardrails at the MCP tool-call boundary: 3 records exfiltrated without, 0 with",
+    alt: "Deterministic guardrails at the MCP tool-call boundary, by Michael Good",
+  },
   speaking: {
     kicker: "Speaking & Media Kit",
     title: "Why LLMs can't police LLMs, and what deterministic authorization looks like",

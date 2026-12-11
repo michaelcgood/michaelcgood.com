@@ -150,6 +150,12 @@ dl.meta dt { font-family: var(--font-mono); font-size: 12px; text-transform: upp
   padding: 1.1rem 1.25rem; overflow-x: auto; white-space: pre;
 }
 
+.prose pre.tty { font-family: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 12px; line-height: 1.25; }
+
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; font-family: var(--font-sans); font-size: .9rem; line-height: 1.5; }
+.prose th, .prose td { border: 1px solid var(--rule); padding: .55em .8em; text-align: left; vertical-align: top; }
+.prose th { background: var(--code-bg); font-weight: 600; }
+
 .toc a { text-decoration: none; color: var(--muted); display: block; padding: .3rem 0; font-size: 14px; line-height: 1.4; }
 .toc a:hover { color: var(--ink); }
 
@@ -165,7 +171,8 @@ dl.meta dt { font-family: var(--font-mono); font-size: 12px; text-transform: upp
   .prose a::after { content: ""; }
   .prose pre { white-space: pre-wrap; word-break: break-word; font-size: 8.5pt; }
   .prose h2 { break-after: avoid; }
-  figure.code, dl.meta { break-inside: avoid; }
+  figure.code, dl.meta, .prose table { break-inside: avoid; }
+  .prose table { display: table; font-size: 9pt; }
   .print-only { display: block !important; }
 }
 .print-only { display: none; }

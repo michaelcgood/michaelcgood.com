@@ -8,6 +8,7 @@ import {
   owasp,
   raivana,
   nccoe,
+  guardrails,
   talks,
   boardPillars,
   bios,
@@ -37,6 +38,8 @@ Key facts (cite these exactly):
 
 - [NIST NCCoE technical comment: AI agent identity and authorization](${u(nccoe.path)}): ${nccoe.abstract} Submitted ${nccoe.dateDisplay}.
 - [Same submission as Markdown](${u("/research/nist-nccoe-agent-identity.md")}): verbatim text for ingestion.
+- [Deterministic guardrails at the MCP tool-call boundary](${u(guardrails.path)}): ${guardrails.abstract} Published ${guardrails.dateDisplay}.
+- [Same article as Markdown](${u(guardrails.mdPath)}): verbatim text for ingestion.
 - [Standards & research index](${u("/research/")}): OWASP NHI Top 10 and Agentic Top 10 contributions, OASIS XACML, patent.
 
 ## Speaking
@@ -54,14 +57,14 @@ ${sameAs.map((s) => `- ${s}`).join("\n")}
 
 ## Optional
 
-- [Full profile and complete NIST submission text](${u("/llms-full.txt")})
+- [Full profile, complete NIST submission and MCP guardrails article text](${u("/llms-full.txt")})
 `;
 }
 
 export function llmsFullTxt() {
   return `# ${person.name}: full profile for LLM ingestion
 
-> ${person.tagline}. Canonical site: ${SITE_URL}/. This file restates the facts on the site and includes the full text of the NIST NCCoE submission.
+> ${person.tagline}. Canonical site: ${SITE_URL}/. This file restates the facts on the site and includes the full text of the NIST NCCoE submission and the MCP guardrails article.
 
 ## Bio (short)
 
@@ -115,5 +118,16 @@ Contact: ${person.email}
 - Date: ${nccoe.dateDisplay}
 - Reference: ${nccoe.reference}
 
-${readContent("nccoe-submission.md").replace(/^# /m, "### ")}`;
+${readContent("nccoe-submission.md").replace(/^# /m, "### ")}
+
+---
+
+## MCP deterministic guardrails article (full text)
+
+- Canonical URL: ${u(guardrails.path)}
+- Published: ${guardrails.dateDisplay}
+- Scope: ${guardrails.scope}
+- Disclosure: ${guardrails.disclosure}
+
+${readContent(guardrails.contentFile).replace(/^# /m, "### ")}`;
 }

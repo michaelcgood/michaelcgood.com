@@ -1,8 +1,5 @@
 # Deterministic Guardrails at the MCP Tool-Call Boundary
 
-*A practitioner pattern for ASI02:2026 Tool Misuse and Exploitation and ASI03:2026 Identity and Privilege Abuse,
-proposed for the OWASP GenAI Security Project, Agentic Security Initiative.*
-
 ## Summary
 
 When an agent can read private data, ingest untrusted content and call a tool that sends data out, a single

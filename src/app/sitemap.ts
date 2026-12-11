@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL, nccoe } from "@/content/site";
+import { SITE_URL, nccoe, guardrails } from "@/content/site";
 
 export const dynamic = "force-static";
 
@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: [string, number][] = [
     ["/", 1],
     [nccoe.path, 0.9],
+    [guardrails.path, 0.9],
     ["/research/", 0.8],
     ["/speaking/", 0.8],
     ["/advisory/", 0.8],

@@ -192,6 +192,44 @@ export const nccoe = {
   ],
 };
 
+export const guardrails = {
+  path: "/research/mcp-deterministic-guardrails/",
+  mdPath: "/research/mcp-deterministic-guardrails.md",
+  contentFile: "mcp-deterministic-guardrails.md",
+  title: "Deterministic Guardrails at the MCP Tool-Call Boundary",
+  shortTitle: "Deterministic Guardrails at the MCP Tool-Call Boundary",
+  subtitle:
+    "A practitioner pattern for OWASP ASI02 Tool Misuse and Exploitation and ASI03 Identity and Privilege Abuse",
+  date: "2026-12-11",
+  dateDisplay: "December 11, 2026",
+  scope:
+    "OWASP Top 10 for Agentic Applications (ASI02: Tool Misuse and Exploitation, ASI03: Identity and Privilege Abuse) and MCP tool-call authorization",
+  disclosure:
+    "The author co-authors Raivana (Apache-2.0), cited here as an inspectable, offline reference implementation. The pattern itself is implementation-neutral.",
+  metaDescription:
+    "A deterministic policy enforcement point at the MCP tool-call boundary stops lethal-trifecta exfiltration: session taint, compiled Cedar and Rego, reproducible decision logs. OWASP ASI02 and ASI03.",
+  abstract:
+    "Places a policy enforcement point at the MCP tool-call boundary that decides each call from the agent's identity, the tool, the destination and the session's taint state (private data plus untrusted input), using policy compiled from reviewed plain-English rules to Cedar and OPA/Rego. In a reproducible side-by-side run, the same injected (scripted) agent exfiltrates 3 customer records without the guard and 0 with it. Includes the compiled policy, the decision record, a hardening step for GET-based exfiltration and the pattern's known limits.",
+  keywords: [
+    "MCP security",
+    "Model Context Protocol",
+    "AI agent authorization",
+    "lethal trifecta",
+    "prompt injection",
+    "tool misuse",
+    "OWASP ASI02",
+    "OWASP ASI03",
+    "policy enforcement point",
+    "Cedar",
+    "OPA Rego",
+    "policy as code",
+  ],
+  citations: [
+    "OWASP Top 10 for Agentic Applications 2026",
+    "Simon Willison, \"The lethal trifecta for AI agents\"",
+  ],
+};
+
 export const owasp = [
   {
     id: "OWASP NHI Top 10",

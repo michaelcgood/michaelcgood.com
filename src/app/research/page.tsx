@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { nccoe, owasp, patent, standards, links, raivana } from "@/content/site";
+import { nccoe, guardrails, owasp, patent, standards, links, raivana } from "@/content/site";
 import { pageMeta } from "@/lib/meta";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, graph } from "@/lib/jsonld";
@@ -8,7 +8,7 @@ import { Card, SectionHeading, Tag } from "@/components/ui";
 export const metadata = pageMeta({
   title: "Standards & Research",
   description:
-    "Michael Good on AI agent and NHI authorization: NIST NCCoE technical comment, OWASP NHI and Agentic Top 10 work, OASIS XACML and U.S. Patent 10,606,957 B1.",
+    "Michael Good on AI agent and NHI authorization: NIST NCCoE technical comment, deterministic MCP guardrails, OWASP NHI and Agentic Top 10 work, OASIS XACML and U.S. Patent 10,606,957 B1.",
   path: "/research/",
   og: "research",
 });
@@ -27,7 +27,7 @@ export default function Research() {
       </header>
 
       <section className="container pb-16" aria-labelledby="nist">
-        <h2 id="nist" className="sr-only">NIST NCCoE</h2>
+        <h2 id="nist" className="sr-only">Published research</h2>
         <Link href={nccoe.path} className="card md:p-10">
           <p className="mono text-[12px] uppercase tracking-wider text-accent">
             NIST NCCoE · Technical comment · {nccoe.dateDisplay}
@@ -40,6 +40,19 @@ export default function Research() {
             ))}
           </div>
           <p className="card-cta mt-8">Read the full submission →</p>
+        </Link>
+        <Link href={guardrails.path} className="card mt-5 md:p-10">
+          <p className="mono text-[12px] uppercase tracking-wider text-accent">
+            OWASP ASI02 · ASI03 · Article · {guardrails.dateDisplay}
+          </p>
+          <h3 className="h2 mt-4 max-w-3xl">{guardrails.title}</h3>
+          <p className="mt-4 max-w-3xl text-muted">{guardrails.abstract}</p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {["MCP", "Lethal trifecta", "Session taint", "Cedar", "Rego", "Decision logs"].map((t) => (
+              <Tag key={t}>{t}</Tag>
+            ))}
+          </div>
+          <p className="card-cta mt-8">Read the article →</p>
         </Link>
       </section>
 

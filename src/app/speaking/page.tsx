@@ -80,7 +80,7 @@ export default function Speaking() {
                 High-resolution headshot available on request.
               </p>
             ) : (
-              <a href={HEADSHOT.src} download className="btn-ghost mt-3">
+              <a href={HEADSHOT.hiRes} download className="btn-ghost mt-3">
                 Download high-res headshot
               </a>
             )}

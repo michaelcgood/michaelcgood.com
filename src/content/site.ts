@@ -6,15 +6,16 @@
  * Patent rule: cite ONLY U.S. Patent 10,606,957 B1.
  */
 
-// ── PLACEHOLDERS: fill these in after the build ─────────────────────────────
-/** Your LinkedIn profile URL, e.g. "https://www.linkedin.com/in/…". Left null, it is omitted everywhere. */
-export const LINKEDIN_URL: string | null = null;
-/** Swap for "/headshot.jpg" once a real portrait is in /public. */
+// ── Profile links and portrait ──────────────────────────────────────────────
+/** LinkedIn profile URL. Set to null to omit it everywhere. */
+export const LINKEDIN_URL: string | null = "https://www.linkedin.com/in/michael-good-identity-access/";
+/** Display portrait (800px) and the full-resolution download linked from /speaking. */
 export const HEADSHOT = {
-  src: "/headshot-placeholder.svg",
-  isPlaceholder: true,
+  src: "/headshot.jpg",
+  hiRes: "/headshot-2048.jpg",
+  isPlaceholder: false,
   width: 800,
-  height: 1000,
+  height: 800,
 };
 // ────────────────────────────────────────────────────────────────────────────
 

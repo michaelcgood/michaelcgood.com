@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Headshot placeholder">
-  <rect width="800" height="1000" fill="#eceae4"/>
-  <circle cx="400" cy="390" r="150" fill="#d6d3ca"/>
-  <path d="M150 1000c0-160 112-280 250-280s250 120 250 280z" fill="#d6d3ca"/>
-  <text x="400" y="940" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="28" fill="#6b6860">HEADSHOT PLACEHOLDER</text>
-</svg>

@@ -1,73 +1,76 @@
-import type { Metadata } from "next";
-import { JetBrains_Mono, Inter, Syncopate } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL, person } from "@/content/site";
+import { graph, personLd, websiteLd } from "@/lib/jsonld";
+import { ogImages } from "@/lib/meta";
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const serif = Source_Serif_4({
+  variable: "--font-serif",
   subsets: ["latin"],
+  axes: ["opsz"],
+  style: ["normal", "italic"],
 });
+const sans = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const mono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"] });
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-const syncopate = Syncopate({
-  weight: ["400", "700"],
-  variable: "--font-syncopate",
-  subsets: ["latin"],
-});
+const title = `${person.name} | AI Agent Authorization & Non-Human Identity Governance`;
+const description =
+  "Michael Good, Principal Architect at Vector Access Group: deterministic authorization for AI agents and non-human identities. Former U.S. Senate Senior IAM Architect.";
 
 export const metadata: Metadata = {
-  title: "Michael C. Good | Down Special Labs | Hard Reset",
-  description: "The digital codex of Michael C. Good. Founder of Down Special Labs, architect of the Hard Reset live MMO, and Senior Enterprise Cyber Security Engineer.",
-  keywords: [
-    "Michael Good",
-    "Michael C. Good",
-    "Down Special Labs",
-    "Hard Reset",
-    "Rage Box",
-    "Cyber Security",
-    "Identity Access Management",
-    "Music Production",
-    "AOW Solutions",
-    "Live MMO",
-    "Next.js Architect"
-  ],
-  authors: [{ name: "Michael C. Good" }],
-  creator: "Michael C. Good",
-  openGraph: {
-    title: "Michael C. Good | Down Special Labs",
-    description: "The digital codex of Michael C. Good. Architect of the Hard Reset live MMO.",
-    url: "https://michaelcgood.com",
-    siteName: "Michael C. Good Codex",
-    locale: "en_US",
-    type: "website",
+  metadataBase: new URL(SITE_URL),
+  title: { default: title, template: `%s | ${person.name}` },
+  description,
+  applicationName: person.name,
+  authors: [{ name: person.name, url: `${SITE_URL}/` }],
+  creator: person.name,
+  publisher: person.name,
+  alternates: {
+    canonical: "/",
+    types: { "text/plain": [{ url: "/llms.txt", title: "llms.txt" }] },
   },
+  openGraph: {
+    title,
+    description,
+    url: `${SITE_URL}/`,
+    siteName: person.name,
+    locale: "en_US",
+    type: "profile",
+    images: ogImages("home"),
+  },
+  twitter: { card: "summary_large_image", title, description, images: ogImages("home") },
   robots: {
     index: true,
     follow: true,
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
     },
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfaf7" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1012" },
+  ],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${jetbrainsMono.variable} ${inter.variable} ${syncopate.variable}`}>
-      <body className="antialiased bg-cyber-black min-h-screen selection:bg-terminal-green selection:text-cyber-black">
-        <div className="max-w-[1600px] mx-auto w-full border-x border-cyber-gray min-h-screen relative">
-          {children}
-        </div>
+    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+      <body>
+        <JsonLd data={graph(personLd(), websiteLd())} />
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );

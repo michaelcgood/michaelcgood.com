@@ -1,0 +1,131 @@
+import {
+  SITE_URL,
+  person,
+  sameAs,
+  patent,
+  nccoe,
+  standards,
+  HEADSHOT,
+} from "@/content/site";
+
+export const PERSON_ID = `${SITE_URL}/#person`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+export const ORG_ID = `${person.org.url}/#organization`;
+
+export function personLd() {
+  return {
+    "@type": "Person",
+    "@id": PERSON_ID,
+    name: person.name,
+    url: `${SITE_URL}/`,
+    email: `mailto:${person.email}`,
+    jobTitle: person.jobTitle,
+    description: person.summary,
+    ...(HEADSHOT.isPlaceholder ? {} : { image: `${SITE_URL}${HEADSHOT.src}` }),
+    worksFor: {
+      "@type": "Organization",
+      "@id": ORG_ID,
+      name: person.org.name,
+      url: person.org.url,
+    },
+    sameAs,
+    knowsAbout: [
+      "Identity and access management",
+      "AI agent authorization",
+      "Non-human identity governance",
+      "Attribute-based access control (ABAC)",
+      "Next Generation Access Control (NGAC)",
+      "XACML",
+      "Cedar",
+      "Open Policy Agent (OPA) / Rego",
+      "Model Context Protocol (MCP) security",
+      "Zero trust architecture",
+      "Policy as code",
+    ],
+    memberOf: standards
+      .filter((s) => s.id === "OASIS XACML TC")
+      .map((s) => ({ "@type": "Organization", name: s.name })),
+    subjectOf: [
+      {
+        "@type": "CreativeWork",
+        name: `${patent.number}: ${patent.title}`,
+        url: patent.url,
+      },
+    ],
+  };
+}
+
+export function websiteLd() {
+  return {
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    url: `${SITE_URL}/`,
+    name: person.name,
+    description: person.tagline,
+    inLanguage: "en-US",
+    publisher: { "@id": PERSON_ID },
+    about: { "@id": PERSON_ID },
+  };
+}
+
+export function techArticleLd() {
+  const url = `${SITE_URL}${nccoe.path}`;
+  return {
+    "@type": "TechArticle",
+    "@id": `${url}#article`,
+    headline: nccoe.shortTitle,
+    name: nccoe.title,
+    alternativeHeadline: nccoe.title,
+    description: nccoe.abstract,
+    abstract: nccoe.abstract,
+    url,
+    mainEntityOfPage: url,
+    datePublished: nccoe.date,
+    dateModified: nccoe.date,
+    inLanguage: "en-US",
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": PERSON_ID },
+    isPartOf: { "@id": WEBSITE_ID },
+    keywords: nccoe.keywords.join(", "),
+    about: [
+      { "@type": "Thing", name: "AI agent identity and authorization" },
+      { "@type": "Thing", name: "Attribute-based access control" },
+    ],
+    citation: [
+      nccoe.conceptPaper,
+      "NIST SP 800-162, Guide to Attribute Based Access Control (ABAC) Definition and Considerations",
+    ],
+    encoding: {
+      "@type": "MediaObject",
+      encodingFormat: "text/markdown",
+      contentUrl: `${SITE_URL}/research/nist-nccoe-agent-identity.md`,
+    },
+  };
+}
+
+export function faqLd(items: { q: string; a: string }[]) {
+  return {
+    "@type": "FAQPage",
+    mainEntity: items.map((i) => ({
+      "@type": "Question",
+      name: i.q,
+      acceptedAnswer: { "@type": "Answer", text: i.a },
+    })),
+  };
+}
+
+export function breadcrumbLd(trail: { name: string; path: string }[]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((t, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: t.name,
+      item: `${SITE_URL}${t.path}`,
+    })),
+  };
+}
+
+export function graph(...nodes: object[]) {
+  return { "@context": "https://schema.org", "@graph": nodes };
+}

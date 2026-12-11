@@ -1,0 +1,340 @@
+/**
+ * Single source of truth for every fact on michaelcgood.com.
+ * Pages, JSON-LD, /llms.txt and /llms-full.txt all read from here,
+ * so a credential changed here changes everywhere.
+ *
+ * Patent rule: cite ONLY U.S. Patent 10,606,957 B1.
+ */
+
+// ── PLACEHOLDERS: fill these in after the build ─────────────────────────────
+/** Your LinkedIn profile URL, e.g. "https://www.linkedin.com/in/…". Left null, it is omitted everywhere. */
+export const LINKEDIN_URL: string | null = null;
+/** Swap for "/headshot.jpg" once a real portrait is in /public. */
+export const HEADSHOT = {
+  src: "/headshot-placeholder.svg",
+  isPlaceholder: true,
+  width: 800,
+  height: 1000,
+};
+// ────────────────────────────────────────────────────────────────────────────
+
+export const SITE_URL = "https://michaelcgood.com";
+
+export const person = {
+  name: "Michael Good",
+  jobTitle: "Principal Architect",
+  org: { name: "Vector Access Group", url: "https://vectoraccessgroup.com" },
+  email: "michael@vectoraccessgroup.com",
+  tagline:
+    "Deterministic Authorization & Governance for AI Agents and Non-Human Identities",
+  summary:
+    "Principal Architect at Vector Access Group and co-creator of Raivana. Twelve-plus years in federal and enterprise identity and access management, including Senior IAM Architect at the Office of the U.S. Senate Sergeant at Arms. Co-inventor of U.S. Patent 10,606,957 B1 and contributor to OASIS XACML, NIST NCCoE and OWASP work on agent and non-human identity security.",
+};
+
+export const links = {
+  github: "https://github.com/michaelcgood",
+  raivanaRepo: "https://github.com/michaelcgood/raivana",
+  raivanaReport: "https://michaelcgood.github.io/raivana/",
+  patent: "https://patents.google.com/patent/US10606957B1",
+  vag: "https://vectoraccessgroup.com",
+  owaspNhi: "https://owasp.org/www-project-non-human-identities-top-10/",
+  owaspAgentic:
+    "https://genai.owasp.org/initiatives/agentic-security-initiative/",
+};
+
+export const mailto = (subject: string) =>
+  `mailto:${person.email}?subject=${encodeURIComponent(subject)}`;
+
+export const sameAs = [
+  links.github,
+  links.patent,
+  links.raivanaRepo,
+  links.vag,
+  ...(LINKEDIN_URL ? [LINKEDIN_URL] : []),
+];
+
+export const patent = {
+  number: "U.S. Patent 10,606,957 B1",
+  short: "US 10,606,957 B1",
+  title:
+    "Method and system for translating natural language policy to logical access control policy",
+  role: "Co-inventor",
+  url: links.patent,
+};
+
+export const credibilityStrip = [
+  "Former U.S. Senate Senior IAM Architect",
+  "U.S. Patent 10,606,957 B1",
+  "OASIS XACML TC",
+  "NIST NCCoE Technical Contributor",
+];
+
+export const career = [
+  {
+    role: "Principal Architect",
+    org: "Vector Access Group",
+    detail:
+      "Enterprise IAM architecture audits, policy-as-code and AI agent authorization.",
+  },
+  {
+    role: "Co-Creator",
+    org: "Raivana",
+    detail:
+      "Open-source (Apache-2.0) NHI inventory, deterministic policy compiler and MCP tool-call guard.",
+  },
+  {
+    role: "Senior IAM Architect",
+    org: "Office of the U.S. Senate Sergeant at Arms",
+    detail:
+      "Governed the identity lifecycle for 12,000+ personnel; led a 15,000+ identity migration across SailPoint, Okta, Entra ID and PKI.",
+  },
+  {
+    role: "Zero Trust & ABAC Solutions Architect",
+    org: "Federal, DoD and Intelligence Community programs",
+    detail: "Axiomatics, NTT Data Federal and the IRS.",
+  },
+];
+
+export const standards = [
+  {
+    id: "OASIS XACML TC",
+    name: "OASIS XACML Technical Committee",
+    role: "Contributor",
+  },
+  {
+    id: "NIST SP 800-162",
+    name: "Guide to Attribute Based Access Control (ABAC)",
+    role: "Advisory experience",
+  },
+  {
+    id: "NIST NCCoE",
+    name: "Software and AI Agent Identity and Authorization",
+    role: "Technical contributor",
+  },
+  {
+    id: "OWASP NHI Top 10",
+    name: "OWASP Non-Human Identities Top 10",
+    role: "Contributor",
+  },
+  {
+    id: "OWASP ASI",
+    name: "OWASP Top 10 for Agentic Applications",
+    role: "Contributor",
+  },
+];
+
+export const pillars = [
+  {
+    n: "01",
+    title: "AI Agent & Non-Human Identity Authorization",
+    body: "Per-call authorization for autonomous agents at the policy enforcement point, using the agent's identity, its sponsoring principal, the target resource and the session's taint. No model in the decision path.",
+    tags: ["MCP", "NHI", "Session taint", "Delegation chains"],
+  },
+  {
+    n: "02",
+    title: "Policy-as-Code & Federal Zero Trust",
+    body: "Attribute-based access control from SP 800-162 to production: policy written once, compiled deterministically, statically analyzed for conflicts and verified across engines.",
+    tags: ["NGAC", "XACML", "Cedar", "OPA/Rego"],
+  },
+  {
+    n: "03",
+    title: "Standards & Open-Source Leadership",
+    body: "Contributions to OASIS XACML, NIST NCCoE and the OWASP NHI and Agentic Top 10, backed by an open, reproducible reference implementation.",
+    tags: ["OASIS", "NIST NCCoE", "OWASP", "Apache-2.0"],
+  },
+];
+
+export const raivana = {
+  name: "Raivana",
+  license: "Apache-2.0",
+  summary:
+    "Open-source, offline tool for governing non-human identities and AI agents. No model is involved in any authorization decision.",
+  features: [
+    "Read-only inventory of non-human identities and MCP server configurations: AWS IAM, GitHub, Okta, Entra ID and local AI clients.",
+    "Deterministic, offline compilation of reviewed plain-English policy to NGAC (PML), XACML 3.0, Cedar and Rego through one intermediate representation.",
+    "Static conflict analysis with witness requests, and differential verification against Cedar and OPA.",
+    "A tool-call guard exposed to agents over MCP.",
+  ],
+};
+
+export const nccoe = {
+  path: "/research/nist-nccoe-agent-identity/",
+  title:
+    "Technical comment on Accelerating the Adoption of Software and Artificial Intelligence Agent Identity and Authorization",
+  shortTitle: "NIST NCCoE Technical Comment: AI Agent Identity & Authorization",
+  conceptPaper:
+    "Accelerating the Adoption of Software and Artificial Intelligence Agent Identity and Authorization (NCCoE concept paper, February 5, 2026)",
+  submittedTo:
+    "NIST National Cybersecurity Center of Excellence (NCCoE), Software and AI Agent Identity and Authorization project",
+  submittedToEmail: "AI-Identity@nist.gov",
+  date: "2026-12-11",
+  dateDisplay: "December 11, 2026",
+  reference:
+    "Continuing stakeholder input following the February 5, 2026 NCCoE concept paper (formal comment window closed April 2, 2026)",
+  sections: "Concept paper §4 Authorization, §5 Auditing and non-repudiation, §6 Prompt injection prevention and mitigation",
+  metaDescription:
+    "Michael Good's technical comment to NIST NCCoE on AI agent identity and authorization: per-call ABAC, sponsor binding, session taint and verified policy-as-code.",
+  abstract:
+    "Recommends authorizing every AI agent tool call at a policy enforcement point against attribute-based policy (SP 800-162 / NGAC) that carries the agent's identity, its sponsoring principal, the target resource and session taint; computing effective authority as the intersection along the delegation chain; treating agent authorization policy as compiled, statically analyzed code verified across NGAC, XACML, Cedar and Rego; and logging decisions as replayable evidence for audit and prompt-injection containment.",
+  keywords: [
+    "AI agent authorization",
+    "non-human identity",
+    "ABAC",
+    "NGAC",
+    "XACML",
+    "Cedar",
+    "OPA Rego",
+    "Model Context Protocol",
+    "lethal trifecta",
+    "prompt injection",
+    "NIST NCCoE",
+  ],
+};
+
+export const owasp = [
+  {
+    id: "OWASP NHI Top 10",
+    name: "OWASP Non-Human Identities Top 10",
+    url: links.owaspNhi,
+    status: "Submitted",
+    items: ["NHI1:2025 Improper Offboarding", "NHI2:2025 Secret Leakage"],
+    body: "Contributed Raivana to the project's Detection Resources index (pull request on OWASP/www-project-non-human-identities-top-10) and authored verified Cedar and OPA/Rego policy-as-code remediation rules for NHI1:2025 (Improper Offboarding) and NHI2:2025 (Secret Leakage).",
+  },
+  {
+    id: "OWASP ASI",
+    name: "OWASP Top 10 for Agentic Applications",
+    url: links.owaspAgentic,
+    status: "Active",
+    items: [
+      "ASI02: Tool Misuse and Exploitation",
+      "ASI03: Identity and Privilege Abuse",
+    ],
+    body: "Authored deterministic Model Context Protocol (MCP) tool-call authorization patterns addressing ASI02 (Tool Misuse and Exploitation) and ASI03 (Identity and Privilege Abuse), backed by Raivana's offline demo-trifecta reference implementation.",
+  },
+];
+
+export const bios = {
+  short:
+    "Michael Good is Principal Architect at Vector Access Group and co-creator of Raivana, an open-source tool for deterministic authorization of AI agents and non-human identities. He brings 12+ years of federal and enterprise identity and access management experience, including serving as Senior IAM Architect at the Office of the U.S. Senate Sergeant at Arms, where he governed the identity lifecycle for 12,000+ personnel. He is co-inventor of U.S. Patent 10,606,957 B1, a contributor to the OASIS XACML Technical Committee and the OWASP Non-Human Identities and Agentic Top 10 projects, and a technical contributor to the NIST NCCoE Software and AI Agent Identity and Authorization project.",
+  full: [
+    "Michael Good is Principal Architect at Vector Access Group, where he designs authorization and governance for AI agents, non-human identities and regulated enterprises. He has spent more than twelve years in federal and enterprise identity and access management. As Senior IAM Architect at the Office of the U.S. Senate Sergeant at Arms, he governed the identity lifecycle for more than 12,000 personnel and led a migration of more than 15,000 identities across SailPoint, Okta, Entra ID and PKI. Before that he worked as a zero-trust and attribute-based access control solutions architect on federal, DoD and Intelligence Community programs with Axiomatics, NTT Data Federal and the IRS.",
+    "Michael is co-inventor of U.S. Patent 10,606,957 B1, a method for translating natural-language policy into logical access control policy, and co-creator of Raivana, an open-source tool that compiles reviewed plain-English policy to NGAC, XACML, Cedar and Rego and guards AI agent tool calls over the Model Context Protocol. He contributes to the OASIS XACML Technical Committee, has advisory experience on NIST SP 800-162, and is a technical contributor to the NIST NCCoE Software and AI Agent Identity and Authorization project and to the OWASP Non-Human Identities Top 10 and Top 10 for Agentic Applications. He speaks on why LLMs cannot police LLMs, and on making agent authorization deterministic, auditable and verifiable.",
+  ],
+};
+
+export const talks = [
+  {
+    slug: "llms-cant-police-llms",
+    title:
+      "Why LLMs Can't Police LLMs: Deterministic Per-Call Authorization for Autonomous AI Agents",
+    format: "Keynote or 40-minute session",
+    audience: "CISOs, IAM and security architects, AI platform teams",
+    abstract:
+      "Guardrail models and system prompts are probabilistic. Authorization cannot be. This session shows why an LLM judging another LLM's actions is not an access control, and what to build instead: a policy enforcement point at every tool call, evaluating attribute-based policy over the agent's identity, its sponsoring principal, the target resource and session context. Drawing on federal zero-trust and ABAC practice (NIST SP 800-162, NGAC) and continuing technical input to the NIST NCCoE agent identity project, it covers why OAuth scopes cannot express \"forbidden because of what this session already did\", why effective authority must be the intersection along a delegation chain rather than the union, and how decisions become replayable evidence.",
+    takeaways: [
+      "Where probabilistic guardrails end and deterministic authorization must begin",
+      "A per-call request model: agent, sponsor, resource and session context",
+      "Delegation-chain intersection and how to log decisions as audit evidence",
+    ],
+  },
+  {
+    slug: "lethal-trifecta-mcp",
+    title:
+      "Securing the \"Lethal Trifecta\": Runtime Session Taint & Policy-as-Code for MCP Servers",
+    format: "40-minute session with live demo",
+    audience: "AppSec, platform and detection engineers; MCP server builders",
+    abstract:
+      "An agent that has read private data, ingested untrusted content and holds a tool that can send data externally is one prompt injection away from exfiltration, and each capability is legitimate on its own. This session demonstrates session-taint tracking at the Model Context Protocol boundary: tools profiled once, private-data and untrusted-input attributes set when those tools actually run, destinations classified against an allowlist, unknown tools denied. With the open-source Raivana demo-trifecta, the same scripted agent leaks customer records when unguarded and is stopped by a single rule under the guard, while its legitimate calls proceed. It closes with how the same policy compiles to XACML, Cedar and Rego, and where NGAC obligations fit.",
+    takeaways: [
+      "Why static scopes cannot forbid the trifecta combination",
+      "Implementing deterministic session taint at the MCP tool-call boundary",
+      "Replaying a denied call with stock engines as audit evidence",
+    ],
+  },
+  {
+    slug: "governing-nhi-at-scale",
+    title:
+      "Governing Non-Human Identities at Scale: Mapping OWASP NHI & Agentic Top 10 to Verifiable Cedar and Rego",
+    format: "40-minute session or 2-hour workshop",
+    audience: "IAM program owners, GRC, cloud security and platform teams",
+    abstract:
+      "Service accounts, API keys, CI tokens and AI agents now outnumber people in most enterprises, and most of them have no owner. This session turns the OWASP Non-Human Identities Top 10 and the OWASP Top 10 for Agentic Applications into enforceable, testable controls: a read-only NHI inventory across AWS IAM, GitHub, Okta, Entra ID and local MCP configurations; remediation guardrails for risks such as improper offboarding (NHI1) and secret leakage (NHI2); and tool-call authorization patterns for tool misuse (ASI02) and identity and privilege abuse (ASI03). Policies are written once, statically analyzed for conflicts with witness requests, and differentially verified across Cedar and OPA so the engines cannot silently disagree.",
+    takeaways: [
+      "Building an NHI inventory that feeds an attribute model",
+      "Mapping OWASP NHI and Agentic Top 10 risks to Cedar and Rego guardrails",
+      "Static conflict analysis and cross-engine verification in CI",
+    ],
+  },
+];
+
+export const speakingVenues = [
+  "Identiverse",
+  "Identity Week",
+  "RSAC",
+  "Black Hat",
+  "BSides",
+  "Security & AI podcasts",
+];
+
+export const boardPillars = [
+  {
+    title: "AI Agent & Autonomous System Risk Governance",
+    body: "Board-level framing of agentic AI risk: what agents can do, on whose authority, and how decisions are evidenced. Oversight questions that separate deterministic controls from probabilistic guardrails.",
+  },
+  {
+    title: "Zero-Trust & Enterprise IAM Architecture",
+    body: "Twelve-plus years architecting identity lifecycle, ABAC and zero-trust programs, from a 15,000+ identity migration across SailPoint, Okta, Entra ID and PKI to federal policy-as-code.",
+  },
+  {
+    title: "Federal & Regulated Market Readiness",
+    body: "Practical experience across legislative-branch, DoD, Intelligence Community and IRS environments: how buyers in regulated markets evaluate identity, authorization and auditability.",
+  },
+  {
+    title: "Commercializing Patented Security IP",
+    body: "Co-inventor of U.S. Patent 10,606,957 B1 and co-creator of an open-source reference implementation; perspective on turning security research and IP into products, standards contributions and credibility.",
+  },
+];
+
+export const speakingFaq = [
+  {
+    q: "What topics does Michael Good speak on?",
+    a: "Deterministic authorization for AI agents, securing Model Context Protocol (MCP) servers against the lethal trifecta of private data, untrusted input and external tools, non-human identity governance, policy-as-code with NGAC, XACML, Cedar and OPA/Rego, and mapping the OWASP NHI and Agentic Top 10 to enforceable controls.",
+  },
+  {
+    q: "What formats are available?",
+    a: "Keynotes, 40-minute conference sessions with live demos, panels, hands-on workshops of up to two hours, and podcast interviews.",
+  },
+  {
+    q: "How do I book Michael Good to speak?",
+    a: `Email ${"michael@vectoraccessgroup.com"} with the event name, date, location or format, expected audience and the session you are interested in.`,
+  },
+  {
+    q: "Is there a short bio and headshot for programs?",
+    a: "Yes. A three-sentence short bio and a two-paragraph full bio are on the speaking page with one-click copy buttons. A high-resolution headshot is available on request.",
+  },
+];
+
+export const advisoryFaq = [
+  {
+    q: "What kind of board and advisory roles does Michael Good take on?",
+    a: "Board, advisory board and technical advisor roles, in a personal capacity, with startups, growth-stage companies and enterprises working on AI agent security, identity, authorization and regulated-market products.",
+  },
+  {
+    q: "How is advisory work different from Vector Access Group engagements?",
+    a: "Board and advisory roles are held in Michael Good's personal capacity and focus on governance, strategy and oversight. Hands-on enterprise architecture audits, assessments and retainers are delivered through Vector Access Group.",
+  },
+  {
+    q: "Who typically engages Michael Good as an advisor?",
+    a: "VC and PE operating partners conducting technical diligence, founders building identity, AI security or agent infrastructure products, and enterprise boards that need technical oversight of AI agent and identity risk.",
+  },
+  {
+    q: "How do I start a conversation about a board or advisory seat?",
+    a: "Email michael@vectoraccessgroup.com with the company, stage, the role you have in mind and the problem you want help with.",
+  },
+];
+
+export const nav = [
+  { href: "/research/", label: "Research" },
+  { href: "/speaking/", label: "Speaking" },
+  { href: "/advisory/", label: "Advisory" },
+];

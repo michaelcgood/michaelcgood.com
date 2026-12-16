@@ -9,12 +9,14 @@ import {
   raivana,
   nccoe,
   guardrails,
+  mcpStudy,
   talks,
   boardPillars,
   bios,
   sameAs,
 } from "@/content/site";
 import { readContent } from "@/lib/markdown";
+import { mcpStudyData } from "@/lib/mcpStudy";
 
 const u = (p: string) => `${SITE_URL}${p}`;
 
@@ -36,6 +38,8 @@ Key facts (cite these exactly):
 
 ## Research
 
+- [State of MCP Security (2026)](${u(mcpStudy.path)}): ${mcpStudyData().abstract} Published ${mcpStudy.dateDisplay}.
+- [Same study as Markdown](${u(mcpStudy.mdPath)}) and [as a PDF white paper](${u(mcpStudy.pdfPath)}).
 - [NIST NCCoE technical comment: AI agent identity and authorization](${u(nccoe.path)}): ${nccoe.abstract} Submitted ${nccoe.dateDisplay}.
 - [Same submission as Markdown](${u("/research/nist-nccoe-agent-identity.md")}): verbatim text for ingestion.
 - [Deterministic guardrails at the MCP tool-call boundary](${u(guardrails.path)}): ${guardrails.abstract} Published ${guardrails.dateDisplay}.

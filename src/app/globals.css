@@ -159,6 +159,20 @@ dl.meta dt { font-family: var(--font-mono); font-size: 12px; text-transform: upp
 .toc a { text-decoration: none; color: var(--muted); display: block; padding: .3rem 0; font-size: 14px; line-height: 1.4; }
 .toc a:hover { color: var(--ink); }
 
+/* ── Charts (State of MCP Security) ─────────────────────────────────── */
+.chart-figure { margin-block: 2.5rem; padding: 1.5rem 1.5rem 1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; break-inside: avoid; }
+.chart-figure figcaption { display: flex; flex-direction: column; gap: .3rem; margin-bottom: 1.25rem; }
+.chart-title { font-family: var(--font-serif); font-weight: 600; font-size: 1.25rem; line-height: 1.25; }
+.chart-sub { font-family: var(--font-sans); font-size: 14px; line-height: 1.45; color: var(--muted); }
+.chart text { font-family: var(--font-sans) !important; }
+.chart .c-ink { fill: var(--ink); }
+.chart .c-muted { fill: var(--muted); }
+.chart .c-track { fill: var(--rule); }
+.chart .c-bar { fill: var(--accent); }
+.chart .c-control { fill: var(--muted); }
+.chart-links { margin-top: .75rem; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.chart-links a { color: var(--muted); }
+
 /* ── Print / PDF ────────────────────────────────────────────────────── */
 @media print {
   :root { --paper: #fff; --surface: #fff; --ink: #000; --muted: #333; --rule: #bbb; --accent: #000; --code-bg: #f5f5f5; }

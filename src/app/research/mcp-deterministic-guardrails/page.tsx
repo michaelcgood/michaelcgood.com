@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { guardrails, nccoe, links, person, SITE_URL } from "@/content/site";
+import { guardrails, mcpStudy, nccoe, links, person, SITE_URL } from "@/content/site";
 import { pageMeta } from "@/lib/meta";
 import { readContent, renderArticle } from "@/lib/markdown";
 import JsonLd from "@/components/JsonLd";
@@ -111,6 +111,10 @@ export default function GuardrailsPage() {
           <section aria-labelledby="related" className="panel mt-16 max-w-[68ch] p-6 md:p-8">
             <h2 id="related" className="eyebrow">Related</h2>
             <ul className="mt-4 space-y-3 text-[16px]">
+              <li>
+                <Link href={mcpStudy.path}>{mcpStudy.title}</Link>
+                <span className="text-muted">: a deterministic audit of open-source MCP servers measuring how often this boundary is missing, with Rego v1 and Cedar remediation packs.</span>
+              </li>
               <li>
                 <Link href={nccoe.path}>NIST NCCoE technical comment on AI agent identity and authorization</Link>
                 <span className="text-muted">: the same per-call authorization model, submitted as input to NIST.</span>

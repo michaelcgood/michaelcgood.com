@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/michaelcgood/raivana",
+  "path": "benchmarks/mcp-top-100",
+  "commit": "642b914115db270c36d6a6a5990e41e4d50f4ca8",
+  "files": {
+    "REPORT.md": "347583c0067cf68efc1afdb528fb57937ce42c9b274b4b635a4b2d5b31f22ea1",
+    "results-summary.json": "8d3e89bde8eec72eb1748f14b443761a3cce5f74575eab092018c8b4ca119c06"
+  }
+}

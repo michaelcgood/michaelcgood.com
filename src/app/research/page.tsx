@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { nccoe, guardrails, owasp, patent, standards, links, raivana } from "@/content/site";
+import { nccoe, guardrails, mcpStudy, owasp, patent, standards, links, raivana } from "@/content/site";
+import { mcpStudyData } from "@/lib/mcpStudy";
 import { pageMeta } from "@/lib/meta";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, graph } from "@/lib/jsonld";
@@ -8,7 +9,7 @@ import { Card, SectionHeading, Tag } from "@/components/ui";
 export const metadata = pageMeta({
   title: "Standards & Research",
   description:
-    "Michael Good on AI agent and NHI authorization: NIST NCCoE technical comment, deterministic MCP guardrails, OWASP NHI and Agentic Top 10 work, OASIS XACML and U.S. Patent 10,606,957 B1.",
+    "Michael Good on AI agent and NHI authorization: the State of MCP Security (2026) study, NIST NCCoE technical comment, deterministic MCP guardrails, OWASP NHI and Agentic Top 10 work, OASIS XACML and U.S. Patent 10,606,957 B1.",
   path: "/research/",
   og: "research",
 });
@@ -28,6 +29,21 @@ export default function Research() {
 
       <section className="container pb-16" aria-labelledby="nist">
         <h2 id="nist" className="sr-only">Published research</h2>
+        <Link href={mcpStudy.path} className="card mb-5 md:p-10">
+          <p className="mono text-[12px] uppercase tracking-wider text-accent">
+            Research study · MCP security · {mcpStudy.dateDisplay}
+          </p>
+          <h3 className="h2 mt-4 max-w-3xl">
+            {mcpStudy.title}: {mcpStudyData().subtitle}
+          </h3>
+          <p className="mt-4 max-w-3xl text-muted">{mcpStudyData().abstract}</p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {["Benchmark", "Lethal trifecta", "Remote auth", "NHI credentials", "Rego v1", "Cedar", "AuthZEN"].map((t) => (
+              <Tag key={t}>{t}</Tag>
+            ))}
+          </div>
+          <p className="card-cta mt-8">Read the study →</p>
+        </Link>
         <Link href={nccoe.path} className="card md:p-10">
           <p className="mono text-[12px] uppercase tracking-wider text-accent">
             NIST NCCoE · Technical comment · {nccoe.dateDisplay}

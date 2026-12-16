@@ -5,9 +5,11 @@ import {
   patent,
   nccoe,
   guardrails,
+  mcpStudy,
   standards,
   HEADSHOT,
 } from "@/content/site";
+import { mcpStudyData } from "@/lib/mcpStudy";
 
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -134,6 +136,45 @@ export function guardrailsArticleLd() {
       encodingFormat: "text/markdown",
       contentUrl: `${SITE_URL}${guardrails.mdPath}`,
     },
+  };
+}
+
+export function mcpStudyArticleLd() {
+  const url = `${SITE_URL}${mcpStudy.path}`;
+  const study = mcpStudyData();
+  return {
+    "@type": ["TechArticle", "Report"],
+    "@id": `${url}#article`,
+    headline: mcpStudy.title,
+    name: `${mcpStudy.title}: ${study.subtitle}`,
+    alternativeHeadline: study.subtitle,
+    description: study.abstract,
+    abstract: study.abstract,
+    url,
+    mainEntityOfPage: url,
+    datePublished: mcpStudy.date,
+    dateModified: mcpStudy.date,
+    inLanguage: "en-US",
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": PERSON_ID },
+    isPartOf: { "@id": WEBSITE_ID },
+    keywords: mcpStudy.keywords.join(", "),
+    about: [
+      { "@type": "Thing", name: "Model Context Protocol (MCP) security" },
+      { "@type": "Thing", name: "AI agent authorization" },
+      { "@type": "Thing", name: "Non-human identity" },
+    ],
+    isBasedOn: {
+      "@type": "Dataset",
+      name: "MCP top-100 static audit benchmark",
+      url: mcpStudy.benchmarkUrl,
+      license: "https://www.apache.org/licenses/LICENSE-2.0",
+      creator: { "@id": PERSON_ID },
+    },
+    encoding: [
+      { "@type": "MediaObject", encodingFormat: "text/markdown", contentUrl: `${SITE_URL}${mcpStudy.mdPath}` },
+      { "@type": "MediaObject", encodingFormat: "application/pdf", contentUrl: `${SITE_URL}${mcpStudy.pdfPath}` },
+    ],
   };
 }
 

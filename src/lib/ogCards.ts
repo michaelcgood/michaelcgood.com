@@ -20,6 +20,11 @@ export const ogCards = {
     title: "Deterministic guardrails at the MCP tool-call boundary: 3 records exfiltrated without, 0 with",
     alt: "Deterministic guardrails at the MCP tool-call boundary, by Michael Good",
   },
+  "state-of-mcp-security": {
+    kicker: "Research study · State of MCP Security 2026",
+    title: "State of MCP Security (2026)",
+    alt: "State of MCP Security (2026): a deterministic audit of open-source MCP servers, by Michael Good",
+  },
   speaking: {
     kicker: "Speaking & Media Kit",
     title: "Why LLMs can't police LLMs, and what deterministic authorization looks like",

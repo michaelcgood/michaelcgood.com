@@ -230,6 +230,41 @@ export const guardrails = {
   ],
 };
 
+/**
+ * "State of MCP Security (2026)". The report text and every number come from the locked files in
+ * src/content/state-of-mcp-security/ (see src/lib/mcpStudy.ts); only static facts live here.
+ */
+export const mcpStudy = {
+  path: "/research/state-of-mcp-security/",
+  mdPath: "/research/state-of-mcp-security.md",
+  pdfPath: "/research/state-of-mcp-security/state-of-mcp-security-2026.pdf",
+  chartPath: (slug: string, ext: "svg" | "png") =>
+    ext === "svg"
+      ? `/research/state-of-mcp-security/charts/${slug}.svg`
+      : `/research/state-of-mcp-security/charts/${slug}-1200x675.png`,
+  title: "State of MCP Security (2026)",
+  date: "2026-12-16",
+  dateDisplay: "December 16, 2026",
+  benchmarkUrl: "https://github.com/michaelcgood/raivana/tree/main/benchmarks/mcp-top-100",
+  remediationUrl: "https://github.com/michaelcgood/raivana/tree/main/benchmarks/mcp-top-100/remediation",
+  authzenGuideUrl: "https://michaelcgood.github.io/raivana/authzen/",
+  disclosure:
+    "The author co-authors Raivana (Apache-2.0), the open-source toolkit the scanner and starter packs are built with. Repositories named in the report illustrate patterns; none is ranked or singled out.",
+  keywords: [
+    "MCP security",
+    "Model Context Protocol",
+    "MCP server audit",
+    "AI agent authorization",
+    "lethal trifecta",
+    "non-human identity",
+    "OpenID AuthZEN",
+    "policy as code",
+    "OPA Rego",
+    "Cedar",
+    "OWASP Agentic Top 10",
+  ],
+};
+
 export const owasp = [
   {
     id: "OWASP NHI Top 10",

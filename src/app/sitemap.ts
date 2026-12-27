@@ -3,21 +3,20 @@ import { SITE_URL, nccoe, guardrails, mcpStudy } from "@/content/site";
 
 export const dynamic = "force-static";
 
-const BUILT = new Date();
-
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages: [string, number][] = [
+  const pages: [string, number, string?][] = [
     ["/", 1],
-    [nccoe.path, 0.9],
-    [mcpStudy.path, 0.9],
-    [guardrails.path, 0.9],
+    [nccoe.path, 0.9, nccoe.date],
+    [mcpStudy.path, 0.9, mcpStudy.date],
+    [guardrails.path, 0.9, guardrails.date],
     ["/research/", 0.8],
     ["/speaking/", 0.8],
     ["/advisory/", 0.8],
   ];
-  return pages.map(([path, priority]) => ({
+  return pages.map(([path, priority, date]) => ({
     url: `${SITE_URL}${path}`,
-    lastModified: BUILT,
+    // Only dated documents carry lastmod; a build timestamp on every page tells crawlers nothing.
+    ...(date ? { lastModified: date } : {}),
     changeFrequency: "monthly",
     priority,
   }));

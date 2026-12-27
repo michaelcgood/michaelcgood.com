@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    { "source": "/about", "destination": "/", "permanent": true },
+    { "source": "/about/", "destination": "/", "permanent": true },
+    { "source": "/aboutme", "destination": "/", "permanent": true },
+    { "source": "/aboutme/", "destination": "/", "permanent": true },
+    { "source": "/consulting", "destination": "/advisory/", "permanent": true },
+    { "source": "/consulting/", "destination": "/advisory/", "permanent": true }
+  ]
+}

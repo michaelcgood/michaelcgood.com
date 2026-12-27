@@ -10,10 +10,14 @@ import {
   patent,
   career,
   mailto,
+  mcpStudy,
+  upstream,
 } from "@/content/site";
+import { mcpStudyData } from "@/lib/mcpStudy";
 import { Card, SectionHeading, Tag } from "@/components/ui";
 
 export default function Home() {
+  const study = mcpStudyData();
   return (
     <>
       {/* Hero */}
@@ -30,8 +34,8 @@ export default function Home() {
           call, what an autonomous agent may do, on whose authority, and prove it afterward.
         </p>
         <div className="mt-10 flex flex-wrap gap-3">
-          <Link href={nccoe.path} className="btn-primary">
-            Read NIST NCCoE Technical Paper <span aria-hidden>→</span>
+          <Link href={mcpStudy.path} className="btn-primary">
+            Read the State of MCP Security study <span aria-hidden>→</span>
           </Link>
           <a href={mailto("Speaking / board inquiry")} className="btn-secondary">
             Speaking &amp; Board Inquiries
@@ -84,6 +88,16 @@ export default function Home() {
             title="Published, reproducible, inspectable"
           />
           <div className="mt-12 grid gap-5 md:grid-cols-2">
+            <div className="grid md:col-span-2">
+              <Card
+                href={mcpStudy.path}
+                kicker={`Research study · ${mcpStudy.dateDisplay}`}
+                title={study.ogTitle}
+                cta="Read the study"
+              >
+                {study.abstract}
+              </Card>
+            </div>
             <Card
               href={guardrails.path}
               kicker={`OWASP ASI02 · ASI03 · ${guardrails.dateDisplay}`}
@@ -120,6 +134,19 @@ export default function Home() {
               enterprises and regulated organizations.
             </Card>
           </div>
+          <h3 className="h3 mt-14">Merged upstream</h3>
+          <ul className="mt-5 divide-y divide-[var(--rule)] border-y border-rule">
+            {upstream.map((u) => (
+              <li key={u.url} className="py-4">
+                <a href={u.url} rel="noopener" className="font-medium">
+                  {u.project} <span aria-hidden>↗</span>
+                </a>
+                <p className="mt-1 text-[15px] text-muted">
+                  {u.detail} {u.date}.
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

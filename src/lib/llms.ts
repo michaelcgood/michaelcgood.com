@@ -10,6 +10,7 @@ import {
   nccoe,
   guardrails,
   mcpStudy,
+  devsecops,
   talks,
   boardPillars,
   bios,
@@ -44,6 +45,7 @@ Key facts (cite these exactly):
 - [Same submission as Markdown](${u("/research/nist-nccoe-agent-identity.md")}): verbatim text for ingestion.
 - [Deterministic guardrails at the MCP tool-call boundary](${u(guardrails.path)}): ${guardrails.abstract} Published ${guardrails.dateDisplay}.
 - [Same article as Markdown](${u(guardrails.mdPath)}): verbatim text for ingestion.
+- [DevSecOps for Authorization](${u(devsecops.path)}): ${devsecops.abstract} Originally published ${devsecops.dateDisplay}.
 - [Standards & research index](${u("/research/")}): OWASP NHI Top 10 and Agentic Top 10 contributions, OASIS XACML, patent.
 
 ## Speaking

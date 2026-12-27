@@ -25,6 +25,11 @@ export const ogCards = {
     title: "State of MCP Security (2026)",
     alt: "State of MCP Security (2026): a deterministic audit of open-source MCP servers, by Michael Good",
   },
+  "devsecops-authorization": {
+    kicker: "From the archive · January 2019",
+    title: "DevSecOps for Authorization: treating authorization policy as code",
+    alt: "DevSecOps for Authorization, a 2019 article by Michael Good",
+  },
   speaking: {
     kicker: "Speaking & Media Kit",
     title: "Why LLMs can't police LLMs, and what deterministic authorization looks like",

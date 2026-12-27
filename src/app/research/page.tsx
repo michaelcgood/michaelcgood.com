@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { nccoe, guardrails, mcpStudy, owasp, patent, standards, links, raivana } from "@/content/site";
+import { nccoe, guardrails, mcpStudy, devsecops, owasp, patent, standards, links, raivana } from "@/content/site";
 import { mcpStudyData } from "@/lib/mcpStudy";
 import { pageMeta } from "@/lib/meta";
 import JsonLd from "@/components/JsonLd";
@@ -69,6 +69,14 @@ export default function Research() {
             ))}
           </div>
           <p className="card-cta mt-8">Read the article →</p>
+        </Link>
+        <Link href={devsecops.path} className="card mt-5 md:p-10">
+          <p className="mono text-[12px] uppercase tracking-wider text-accent">
+            From the archive · Policy as code · {devsecops.dateDisplay}
+          </p>
+          <h3 className="h3 mt-4 max-w-3xl">{devsecops.title}</h3>
+          <p className="mt-4 max-w-3xl text-muted">{devsecops.abstract}</p>
+          <p className="card-cta mt-8">Read the 2019 article →</p>
         </Link>
       </section>
 

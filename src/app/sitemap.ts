@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL, nccoe, guardrails, mcpStudy } from "@/content/site";
+import { SITE_URL, nccoe, guardrails, mcpStudy, devsecops } from "@/content/site";
 
 export const dynamic = "force-static";
 
@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     [mcpStudy.path, 0.9, mcpStudy.date],
     [guardrails.path, 0.9, guardrails.date],
     ["/research/", 0.8],
+    [devsecops.path, 0.6, devsecops.republished],
     ["/speaking/", 0.8],
     ["/advisory/", 0.8],
   ];

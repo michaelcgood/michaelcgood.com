@@ -6,6 +6,7 @@ import {
   nccoe,
   guardrails,
   mcpStudy,
+  devsecops,
   standards,
   HEADSHOT,
 } from "@/content/site";
@@ -175,6 +176,24 @@ export function mcpStudyArticleLd() {
       { "@type": "MediaObject", encodingFormat: "text/markdown", contentUrl: `${SITE_URL}${mcpStudy.mdPath}` },
       { "@type": "MediaObject", encodingFormat: "application/pdf", contentUrl: `${SITE_URL}${mcpStudy.pdfPath}` },
     ],
+  };
+}
+
+export function devsecopsPostLd() {
+  const url = `${SITE_URL}${devsecops.path}`;
+  return {
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    headline: devsecops.title,
+    description: devsecops.abstract,
+    url,
+    mainEntityOfPage: url,
+    datePublished: devsecops.date,
+    dateModified: devsecops.republished,
+    inLanguage: "en-US",
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": PERSON_ID },
+    isPartOf: { "@id": WEBSITE_ID },
   };
 }
 

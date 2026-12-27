@@ -265,6 +265,23 @@ export const mcpStudy = {
   ],
 };
 
+/** 2019 blog post, republished at its original URL with its original date. */
+export const devsecops = {
+  path: "/devsecops-authorization/",
+  contentFile: "devsecops-authorization.md",
+  title: "DevSecOps for Authorization",
+  date: "2019-01-13",
+  dateDisplay: "January 13, 2019",
+  republished: "2026-12-26",
+  republishedDisplay: "December 26, 2026",
+  archiveUrl:
+    "https://web.archive.org/web/20190821080456/https://michaelcgood.com/devsecops-authorization/",
+  metaDescription:
+    "Michael Good's 2019 article on treating authorization policies as code: externalized access control, version-controlled policy and automated policy tests.",
+  abstract:
+    "Argues for treating authorization policies as code: access control externalized from applications, policies kept in version control, and deployment and acceptance tests automated.",
+};
+
 /** Raivana work merged by other projects' maintainers. List merged pull requests only. */
 export const upstream = [
   {

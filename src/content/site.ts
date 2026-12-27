@@ -29,7 +29,7 @@ export const person = {
   tagline:
     "Deterministic Authorization & Governance for AI Agents and Non-Human Identities",
   summary:
-    "Principal Architect at Vector Access Group and co-creator of Raivana. Twelve-plus years in federal and enterprise identity and access management, including Senior IAM Architect at the Office of the U.S. Senate Sergeant at Arms. Co-inventor of U.S. Patent 10,606,957 B1 and contributor to OASIS XACML, NIST NCCoE and OWASP work on agent and non-human identity security.",
+    "Principal Architect at Vector Access Group and co-creator of Raivana. Twelve-plus years in federal and enterprise identity and access management, including Senior IAM Architect at the Office of the U.S. Senate Sergeant at Arms. Co-inventor of U.S. Patent 10,606,957 B1 and contributor to OASIS XACML and OWASP work, with a technical comment submitted to NIST NCCoE on AI agent identity and authorization.",
 };
 
 export const links = {
@@ -67,7 +67,7 @@ export const credibilityStrip = [
   "Former U.S. Senate Senior IAM Architect",
   "U.S. Patent 10,606,957 B1",
   "OASIS XACML TC",
-  "NIST NCCoE Technical Contributor",
+  "Submitted technical comment to NIST NCCoE",
 ];
 
 export const career = [
@@ -110,7 +110,7 @@ export const standards = [
   {
     id: "NIST NCCoE",
     name: "Software and AI Agent Identity and Authorization",
-    role: "Technical contributor",
+    role: "Submitted technical comment",
   },
   {
     id: "OWASP NHI Top 10",
@@ -140,7 +140,7 @@ export const pillars = [
   {
     n: "03",
     title: "Standards & Open-Source Leadership",
-    body: "Contributions to OASIS XACML, NIST NCCoE and the OWASP NHI and Agentic Top 10, backed by an open, reproducible reference implementation.",
+    body: "Contributions to OASIS XACML and the OWASP NHI and Agentic Top 10, plus a technical comment to NIST NCCoE, backed by an open, reproducible reference implementation.",
     tags: ["OASIS", "NIST NCCoE", "OWASP", "Apache-2.0"],
   },
 ];
@@ -265,6 +265,28 @@ export const mcpStudy = {
   ],
 };
 
+/** Raivana work merged by other projects' maintainers. List merged pull requests only. */
+export const upstream = [
+  {
+    project: "Open Policy Agent",
+    detail: "Raivana added to the OPA ecosystem documentation.",
+    date: "December 2026",
+    url: "https://github.com/open-policy-agent/opa/pull/9769",
+  },
+  {
+    project: "MegaLinter",
+    detail: "Raivana plugin added to the plugins catalog.",
+    date: "December 2026",
+    url: "https://github.com/oxsecurity/megalinter/pull/9983",
+  },
+  {
+    project: "Dify",
+    detail: "Raivana Agent Strategy plugin accepted into the plugins repository.",
+    date: "December 2026",
+    url: "https://github.com/langgenius/dify-plugins/pull/4374",
+  },
+];
+
 export const owasp = [
   {
     id: "OWASP NHI Top 10",
@@ -272,7 +294,7 @@ export const owasp = [
     url: links.owaspNhi,
     status: "Submitted",
     items: ["NHI1:2025 Improper Offboarding", "NHI2:2025 Secret Leakage"],
-    body: "Contributed Raivana to the project's Detection Resources index (pull request on OWASP/www-project-non-human-identities-top-10) and authored verified Cedar and OPA/Rego policy-as-code remediation rules for NHI1:2025 (Improper Offboarding) and NHI2:2025 (Secret Leakage).",
+    body: "Proposed Raivana for the project's Detection Resources index (pull request #47, open) and proposed Cedar and OPA/Rego policy-as-code remediation examples (issue #48, open) for NHI1:2025 (Improper Offboarding) and NHI2:2025 (Secret Leakage).",
   },
   {
     id: "OWASP ASI",
@@ -289,10 +311,10 @@ export const owasp = [
 
 export const bios = {
   short:
-    "Michael Good is Principal Architect at Vector Access Group and co-creator of Raivana, an open-source tool for deterministic authorization of AI agents and non-human identities. He brings 12+ years of federal and enterprise identity and access management experience, including serving as Senior IAM Architect at the Office of the U.S. Senate Sergeant at Arms, where he governed the identity lifecycle for 12,000+ personnel. He is co-inventor of U.S. Patent 10,606,957 B1, a contributor to the OASIS XACML Technical Committee and the OWASP Non-Human Identities and Agentic Top 10 projects, and a technical contributor to the NIST NCCoE Software and AI Agent Identity and Authorization project.",
+    "Michael Good is Principal Architect at Vector Access Group and co-creator of Raivana, an open-source tool for deterministic authorization of AI agents and non-human identities. He brings 12+ years of federal and enterprise identity and access management experience, including serving as Senior IAM Architect at the Office of the U.S. Senate Sergeant at Arms, where he governed the identity lifecycle for 12,000+ personnel. He is co-inventor of U.S. Patent 10,606,957 B1, a contributor to the OASIS XACML Technical Committee and the OWASP Non-Human Identities and Agentic Top 10 projects, and the author of a technical comment to the NIST NCCoE Software and AI Agent Identity and Authorization project.",
   full: [
     "Michael Good is Principal Architect at Vector Access Group, where he designs authorization and governance for AI agents, non-human identities and regulated enterprises. He has spent more than twelve years in federal and enterprise identity and access management. As Senior IAM Architect at the Office of the U.S. Senate Sergeant at Arms, he governed the identity lifecycle for more than 12,000 personnel and led a migration of more than 15,000 identities across SailPoint, Okta, Entra ID and PKI. Before that he worked as a zero-trust and attribute-based access control solutions architect on federal, DoD and Intelligence Community programs with Axiomatics, NTT Data Federal and the IRS.",
-    "Michael is co-inventor of U.S. Patent 10,606,957 B1, a method for translating natural-language policy into logical access control policy, and co-creator of Raivana, an open-source tool that compiles reviewed plain-English policy to NGAC, XACML, Cedar and Rego and guards AI agent tool calls over the Model Context Protocol. He contributes to the OASIS XACML Technical Committee, has advisory experience on NIST SP 800-162, and is a technical contributor to the NIST NCCoE Software and AI Agent Identity and Authorization project and to the OWASP Non-Human Identities Top 10 and Top 10 for Agentic Applications. He speaks on why LLMs cannot police LLMs, and on making agent authorization deterministic, auditable and verifiable.",
+    "Michael is co-inventor of U.S. Patent 10,606,957 B1, a method for translating natural-language policy into logical access control policy, and co-creator of Raivana, an open-source tool that compiles reviewed plain-English policy to NGAC, XACML, Cedar and Rego and guards AI agent tool calls over the Model Context Protocol. He contributes to the OASIS XACML Technical Committee, has advisory experience on NIST SP 800-162, contributes to the OWASP Non-Human Identities Top 10 and Top 10 for Agentic Applications, and submitted a technical comment to the NIST NCCoE Software and AI Agent Identity and Authorization project. He speaks on why LLMs cannot police LLMs, and on making agent authorization deterministic, auditable and verifiable.",
   ],
 };
 
@@ -304,7 +326,7 @@ export const talks = [
     format: "Keynote or 40-minute session",
     audience: "CISOs, IAM and security architects, AI platform teams",
     abstract:
-      "Guardrail models and system prompts are probabilistic. Authorization cannot be. This session shows why an LLM judging another LLM's actions is not an access control, and what to build instead: a policy enforcement point at every tool call, evaluating attribute-based policy over the agent's identity, its sponsoring principal, the target resource and session context. Drawing on federal zero-trust and ABAC practice (NIST SP 800-162, NGAC) and continuing technical input to the NIST NCCoE agent identity project, it covers why OAuth scopes cannot express \"forbidden because of what this session already did\", why effective authority must be the intersection along a delegation chain rather than the union, and how decisions become replayable evidence.",
+      "Guardrail models and system prompts are probabilistic. Authorization cannot be. This session shows why an LLM judging another LLM's actions is not an access control, and what to build instead: a policy enforcement point at every tool call, evaluating attribute-based policy over the agent's identity, its sponsoring principal, the target resource and session context. Drawing on federal zero-trust and ABAC practice (NIST SP 800-162, NGAC) and a technical comment submitted to the NIST NCCoE agent identity project, it covers why OAuth scopes cannot express \"forbidden because of what this session already did\", why effective authority must be the intersection along a delegation chain rather than the union, and how decisions become replayable evidence.",
     takeaways: [
       "Where probabilistic guardrails end and deterministic authorization must begin",
       "A per-call request model: agent, sponsor, resource and session context",
@@ -341,13 +363,12 @@ export const talks = [
   },
 ];
 
+/** Formats offered. Name an event here only once a talk there is confirmed. */
 export const speakingVenues = [
-  "Identiverse",
-  "Identity Week",
-  "RSAC",
-  "Black Hat",
-  "BSides",
-  "Security & AI podcasts",
+  "Conference keynotes and sessions",
+  "Workshops",
+  "Panels",
+  "Podcasts",
 ];
 
 export const boardPillars = [
@@ -384,7 +405,7 @@ export const speakingFaq = [
   },
   {
     q: "Is there a short bio and headshot for programs?",
-    a: "Yes. A three-sentence short bio and a two-paragraph full bio are on the speaking page with one-click copy buttons. A high-resolution headshot is available on request.",
+    a: "Yes. A three-sentence short bio and a two-paragraph full bio are on the speaking page with one-click copy buttons. A high-resolution headshot can be downloaded from the same page.",
   },
 ];
 

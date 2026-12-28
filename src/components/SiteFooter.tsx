@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { links, person, patent, nav, LINKEDIN_URL } from "@/content/site";
+import { links, person, patent, nav, LINKEDIN_URL, ORCID_URL, ORCID_ID } from "@/content/site";
 
 export default function SiteFooter() {
   return (
@@ -35,6 +35,7 @@ export default function SiteFooter() {
             {LINKEDIN_URL && (
               <li><a href={LINKEDIN_URL} rel="me noopener">LinkedIn</a></li>
             )}
+            <li><a href={ORCID_URL} rel="me noopener">ORCID {ORCID_ID}</a></li>
             <li><a href={`mailto:${person.email}`}>{person.email}</a></li>
           </ul>
         </nav>

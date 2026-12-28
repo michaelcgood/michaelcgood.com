@@ -9,6 +9,8 @@
 // ── Profile links and portrait ──────────────────────────────────────────────
 /** LinkedIn profile URL. Set to null to omit it everywhere. */
 export const LINKEDIN_URL: string | null = "https://www.linkedin.com/in/michael-good-identity-access/";
+export const ORCID_URL = "https://orcid.org/0009-0006-6451-4758";
+export const ORCID_ID = "0009-0006-6451-4758";
 /** Display portrait (800px) and the full-resolution download linked from /speaking. */
 export const HEADSHOT = {
   src: "/headshot.jpg",
@@ -37,6 +39,7 @@ export const links = {
   raivanaRepo: "https://github.com/michaelcgood/raivana",
   raivanaReport: "https://michaelcgood.github.io/raivana/",
   patent: "https://patents.google.com/patent/US10606957B1",
+  orcid: ORCID_URL,
   vag: "https://vectoraccessgroup.com",
   owaspNhi: "https://owasp.org/www-project-non-human-identities-top-10/",
   owaspAgentic:
@@ -51,6 +54,7 @@ export const sameAs = [
   links.patent,
   links.raivanaRepo,
   links.vag,
+  ORCID_URL,
   ...(LINKEDIN_URL ? [LINKEDIN_URL] : []),
 ];
 

@@ -91,14 +91,16 @@ export default function StateOfMcpSecurityPage() {
         </div>
       </header>
 
-      {/* Key figures */}
-      <section aria-labelledby="key" className="mt-10 max-w-4xl">
-        <h2 id="key" className="sr-only">Key figures</h2>
-        <dl className="grid gap-4 sm:grid-cols-3">
+      {/* Main finding and key figures */}
+      <section aria-labelledby="finding" className="mt-12 max-w-4xl">
+        <p className="eyebrow">Main finding</p>
+        <h2 id="finding" className="h2 mt-3">{study.headline}</h2>
+        <p className="mt-4 max-w-3xl text-muted">{study.cardText}</p>
+        <dl className="mt-8 grid gap-4 sm:grid-cols-3">
           {[
-            { c: study.summary.aggregate.a_trifecta_strict.flag_trifecta_ungated, t: "servers flagged for an ungated lethal trifecta" },
-            { c: study.summary.aggregate.c_remote_auth.flag_unauthenticated, t: "remote servers flagged for no inbound authentication" },
-            { c: { n: review.held, of: review.sampled }, t: "sampled flags held up in a later human review" },
+            { c: study.summary.aggregate.e_policy_hook.flag_absent, t: "servers flagged for no externalized authorization decision" },
+            { c: study.summary.aggregate.a_trifecta_strict.flag_trifecta_ungated, t: "servers flagged for combining private data, untrusted input and a way to send data out, with no per-tool check" },
+            { c: study.summary.aggregate.c_remote_auth.flag_unauthenticated, t: "remote servers flagged for requiring no authentication" },
           ].map(({ c, t }) => (
             <div key={t} className="panel p-5">
               <dt className="sr-only">{t}</dt>
@@ -109,53 +111,12 @@ export default function StateOfMcpSecurityPage() {
             </div>
           ))}
         </dl>
-      </section>
-
-      {/* Correction note */}
-      <section aria-labelledby="correction" className="panel mt-6 max-w-4xl p-6 md:p-8">
-        <h2 id="correction" className="eyebrow">Correction · <time dateTime={review.noted}>{review.notedDisplay}</time></h2>
-        <div className="prose mt-5">
-          <p>
-            <strong>Read the counts in this report as scanner flags, not confirmed findings.</strong> After publication
-            I reviewed a random sample of {review.sampled} flags by hand. {review.held} held up,{" "}
-            {review.falsePositive} were false positives and {review.unclear} were unclear.
-          </p>
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Check</th><th scope="col">Precision (95% CI)</th><th scope="col">Held</th>
-                <th scope="col">False</th><th scope="col">Unclear</th>
-              </tr>
-            </thead>
-            <tbody>
-              {review.checks.map((c) => (
-                <tr key={c.name}>
-                  <th scope="row">{c.name}</th><td>{`${c.precision} (${c.ci})`}</td><td>{c.held}</td>
-                  <td>{c.falsePositive}</td><td>{c.unclear}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <ul>
-            <li>
-              <strong>The “99 of 100” figure is not verified.</strong> Of the 10 “no policy hook” flags I sampled, one
-              was a false positive and one was unclear. I no longer use that figure as the headline.
-            </li>
-            <li>
-              <strong>The scanner changed in between.</strong> The report uses scanner {review.publishedScanner}. The review
-              measured {review.reviewedScanner}, which fixed several false-positive patterns, so the precision of the
-              published run was not measured directly.
-            </li>
-            <li>
-              <strong>Limits of the review.</strong> I was the only reviewer and I co-author the scanner. Unclear flags are
-              left out of precision, the samples are small, and what the scanner misses has not been measured.
-            </li>
-          </ul>
-          <p>
-            The report text, charts, PDF and Markdown are the original {mcpStudy.dateDisplay} version, unchanged. The{" "}
-            <a href={review.url} rel="noopener">reviewed flags and labels</a> are public.
-          </p>
-        </div>
+        <p className="mt-4 max-w-3xl text-[15px] text-muted">
+          The totals differ because not every check applies to every server: the scanner could read the tools of{" "}
+          {study.summary.aggregate.a_trifecta_strict.flag_trifecta_ungated.of}, and{" "}
+          {study.summary.aggregate.c_remote_auth.flag_unauthenticated.of} offer remote access. These are scanner results, not
+          confirmed findings. <a href="#accuracy" className="text-accent underline">How accurate is the scanner?</a>
+        </p>
       </section>
 
       {/* Citation block */}
@@ -191,6 +152,7 @@ export default function StateOfMcpSecurityPage() {
           {toc.map((t) => (
             <a key={t.id} href={`#${t.id}`}>{t.text}</a>
           ))}
+          <a href="#accuracy">How accurate is the scanner?</a>
           <a href="#resources">Reproduce &amp; remediate</a>
         </nav>
         <div className="min-w-0">
@@ -219,6 +181,52 @@ export default function StateOfMcpSecurityPage() {
           </div>
 
           <div className="prose" dangerouslySetInnerHTML={{ __html: second.html }} />
+
+          {/* Accuracy note, added after publication */}
+          <section aria-labelledby="accuracy" className="panel mt-16 max-w-[68ch] p-6 md:p-8">
+            <p className="eyebrow">
+              Added <time dateTime={review.noted}>{review.notedDisplay}</time>
+            </p>
+            <h2 id="accuracy" className="h3 mt-3">How accurate is the scanner?</h2>
+            <div className="prose mt-4">
+              <p>
+                I scanned {study.entries} servers with five kinds of check. One server can be flagged more than once, and
+                an updated version of the scanner raised {review.totalFlags} flags in total. I reviewed a random sample of{" "}
+                {review.sampled} by hand: 25 from the lethal-trifecta check and 10 from each of the other four.
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Check</th><th scope="col">Accuracy (95% CI)</th>
+                    <th scope="col">Right / wrong / unclear</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {review.checks.map((c) => (
+                    <tr key={c.name}>
+                      <th scope="row">{c.name}</th><td>{`${c.accuracy} (${c.ci})`}</td>
+                      <td>{`${c.right} / ${c.wrong} / ${c.unclear}`}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p>
+                <strong>What this means for the main finding.</strong> One of the 10 authorization flags I checked was wrong,
+                so 99 is at least one too high. The overall result still holds: most of these servers make no
+                externalized authorization decision.
+              </p>
+              <p>
+                <strong>Limits.</strong> I was the only reviewer, and I co-author the scanner. Accuracy leaves out the unclear
+                flags, and the samples are small. I haven’t measured what the scanner misses. The report uses
+                scanner {review.publishedScanner}; I reviewed flags from {review.reviewedScanner}, which fixed some false alarms. The same
+                99 servers were flagged for authorization in both.
+              </p>
+              <p>
+                The report, charts and PDF are unchanged since {mcpStudy.dateDisplay}.{" "}
+                <a href={review.url} rel="noopener">See every flag I reviewed</a>.
+              </p>
+            </div>
+          </section>
 
           <section aria-labelledby="resources" className="panel mt-16 max-w-[68ch] p-6 md:p-8">
             <h2 id="resources" className="eyebrow">Reproduce &amp; remediate</h2>

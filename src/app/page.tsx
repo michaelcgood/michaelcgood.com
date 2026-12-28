@@ -92,10 +92,10 @@ export default function Home() {
               <Card
                 href={mcpStudy.path}
                 kicker={`Research study · ${mcpStudy.dateDisplay}`}
-                title={study.ogTitle}
+                title={study.headline}
                 cta="Read the study"
               >
-                {study.abstract}
+                {study.cardText}
               </Card>
             </div>
             <Card

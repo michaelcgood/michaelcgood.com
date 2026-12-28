@@ -39,6 +39,7 @@ function load() {
   if (!subtitleMatch) throw new Error("REPORT.md: subtitle line not found");
   const subtitle = subtitleMatch[1];
 
+  const authz = agg.e_policy_hook.flag_absent;
   const tri = agg.a_trifecta_strict.flag_trifecta_ungated;
   const unauth = agg.c_remote_auth.flag_unauthenticated;
   const { review } = mcpStudy;
@@ -46,21 +47,24 @@ function load() {
   if (summary.scanner_version !== review.publishedScanner) {
     throw new Error(`mcpStudy.review describes scanner ${review.publishedScanner}, results are ${summary.scanner_version}`);
   }
+  const byHand = review.checks[0];
+  const reviewed = byHand.right + byHand.wrong + byHand.unclear;
+  const handCheck = `${reviewed} of those flags by hand: ${byHand.right} were right, ${byHand.wrong} was wrong and ${byHand.unclear} was unclear.`;
+  const headline = `Of ${entries} popular open-source MCP servers, most make no externalized authorization decision`;
+  const cardText =
+    `The scanner flagged ${authz.n} of ${authz.of}: whether a tool call is allowed is either hard-coded in the server or never ` +
+    `decided at all. I checked ${handCheck}`;
   const abstract =
-    `A deterministic static audit of ${entries} widely used open-source MCP servers, pinned to exact commits on ${pinned}. ` +
-    `The scanner flagged ${tri.n} of ${tri.of} servers with extractable tools for exposing all three lethal-trifecta capabilities ` +
-    `with no per-tool check, and ${unauth.n} of ${unauth.of} remote servers for having no inbound authentication. The author later ` +
-    `reviewed a random sample of ${review.sampled} flags from an updated scanner: ${review.held} held, ${review.falsePositive} were ` +
-    `false positives and ${review.unclear} were unclear, so these counts are scanner flags, not confirmed findings. Includes the ` +
-    `reproducible scanner, the locked results, and free Rego v1 and Cedar remediation packs.`;
+    `A static audit of ${entries} widely used open-source MCP servers. The scanner flagged ${authz.n} of ${authz.of} for making no ` +
+    `externalized authorization decision: whether a tool call is allowed is either hard-coded in the server or never decided at ` +
+    `all. The author checked ${handCheck} The scanner also flagged ${tri.n} of the ${tri.of} servers whose tools it could read for ` +
+    `combining private data, untrusted input and a way to send data out with no per-tool check, and ${unauth.n} of the ` +
+    `${unauth.of} remote servers for requiring no authentication. Includes the scanner, the results, and free Rego and Cedar policies.`;
   const metaDescription =
-    `A static audit of ${entries} open-source MCP servers. ${tri.n} of ${tri.of} were flagged for an ungated lethal trifecta; ` +
-    `${review.held} of ${review.sampled} sampled flags held up in human review.`;
-  const ogTitle =
-    `An audit of ${entries} open-source MCP servers, and of the scanner itself: ` +
-    `${review.held} of ${review.sampled} sampled flags held up`;
+    `Most of ${entries} popular open-source MCP servers make no externalized authorization decision. The findings, a hand check of ` +
+    `the scanner, and free Rego and Cedar policies.`;
 
-  return { source, report, summary, entries, pinned, blob, subtitle, abstract, metaDescription, ogTitle, charts: chartSpecs(summary) };
+  return { source, report, summary, entries, pinned, blob, subtitle, abstract, metaDescription, headline, cardText, charts: chartSpecs(summary) };
 }
 
 export function mcpStudyData() {

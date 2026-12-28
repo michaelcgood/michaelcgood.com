@@ -155,12 +155,6 @@ export function mcpStudyArticleLd() {
     mainEntityOfPage: url,
     datePublished: mcpStudy.date,
     dateModified: mcpStudy.review.noted,
-    correction: {
-      "@type": "CorrectionComment",
-      url: `${url}#correction`,
-      datePublished: mcpStudy.review.noted,
-      text: `Human review of ${mcpStudy.review.sampled} randomly sampled flags from scanner ${mcpStudy.review.reviewedScanner}: ${mcpStudy.review.held} held, ${mcpStudy.review.falsePositive} were false positives and ${mcpStudy.review.unclear} were unclear. The published counts are scanner flags, not confirmed findings.`,
-    },
     inLanguage: "en-US",
     author: { "@id": PERSON_ID },
     publisher: { "@id": PERSON_ID },

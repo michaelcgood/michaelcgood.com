@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: [string, number, string?][] = [
     ["/", 1],
     [nccoe.path, 0.9, nccoe.date],
-    [mcpStudy.path, 0.9, mcpStudy.date],
+    [mcpStudy.path, 0.9, mcpStudy.review.noted],
     [guardrails.path, 0.9, guardrails.date],
     ["/research/", 0.8],
     [devsecops.path, 0.6, devsecops.republished],

@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { chartSpecs, pct, standaloneChartSvg } from "@/lib/mcpCharts";
+import { mcpStudy } from "@/content/site";
+import { chartSpecs, standaloneChartSvg } from "@/lib/mcpCharts";
 
 /**
  * The locked "State of MCP Security (2026)" study, as copied by scripts/sync-mcp-study.mjs. The build fails if
@@ -38,20 +39,26 @@ function load() {
   if (!subtitleMatch) throw new Error("REPORT.md: subtitle line not found");
   const subtitle = subtitleMatch[1];
 
-  const e = agg.e_policy_hook.flag_absent;
   const tri = agg.a_trifecta_strict.flag_trifecta_ungated;
   const unauth = agg.c_remote_auth.flag_unauthenticated;
-  const allOrNothing = agg.c_remote_auth.flag_all_or_nothing;
+  const { review } = mcpStudy;
+  // The review constants describe this exact scanner run; a re-sync to newer results must update them too.
+  if (summary.scanner_version !== review.publishedScanner) {
+    throw new Error(`mcpStudy.review describes scanner ${review.publishedScanner}, results are ${summary.scanner_version}`);
+  }
   const abstract =
     `A deterministic static audit of ${entries} widely used open-source MCP servers, pinned to exact commits on ${pinned}. ` +
-    `${e.n} of ${e.of} make no externalized authorization decision; ${tri.n} of ${tri.of} with extractable tools expose all three ` +
-    `lethal-trifecta capabilities with no per-tool check; of ${unauth.of} remote servers, ${unauth.n} have no inbound ` +
-    `authentication and ${allOrNothing.n} let one token unlock every tool. Includes the reproducible scanner, the locked ` +
-    `results, and free Rego v1 and Cedar remediation packs.`;
+    `The scanner flagged ${tri.n} of ${tri.of} servers with extractable tools for exposing all three lethal-trifecta capabilities ` +
+    `with no per-tool check, and ${unauth.n} of ${unauth.of} remote servers for having no inbound authentication. The author later ` +
+    `reviewed a random sample of ${review.sampled} flags from an updated scanner: ${review.held} held, ${review.falsePositive} were ` +
+    `false positives and ${review.unclear} were unclear, so these counts are scanner flags, not confirmed findings. Includes the ` +
+    `reproducible scanner, the locked results, and free Rego v1 and Cedar remediation packs.`;
   const metaDescription =
-    `${pct(e)} of ${entries} open-source MCP servers make no externalized authorization decision; ${pct(tri)} expose an ungated ` +
-    `lethal trifecta. A reproducible, deterministic audit with Rego v1 and Cedar remediation packs.`;
-  const ogTitle = `${e.n} of ${e.of} open-source MCP servers make no externalized authorization decision`;
+    `A static audit of ${entries} open-source MCP servers. ${tri.n} of ${tri.of} were flagged for an ungated lethal trifecta; ` +
+    `${review.held} of ${review.sampled} sampled flags held up in human review.`;
+  const ogTitle =
+    `An audit of ${entries} open-source MCP servers, and of the scanner itself: ` +
+    `${review.held} of ${review.sampled} sampled flags held up`;
 
   return { source, report, summary, entries, pinned, blob, subtitle, abstract, metaDescription, ogTitle, charts: chartSpecs(summary) };
 }

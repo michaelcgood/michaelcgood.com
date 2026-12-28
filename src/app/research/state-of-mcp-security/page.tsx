@@ -4,12 +4,13 @@ import { guardrails, mcpStudy, person, SITE_URL } from "@/content/site";
 import { pageMeta } from "@/lib/meta";
 import { renderArticle } from "@/lib/markdown";
 import { mcpStudyBody, mcpStudyData } from "@/lib/mcpStudy";
-import { inlineChartSvg, pct } from "@/lib/mcpCharts";
+import { inlineChartSvg } from "@/lib/mcpCharts";
 import JsonLd from "@/components/JsonLd";
 import CopyButton from "@/components/CopyButton";
 import { breadcrumbLd, graph, mcpStudyArticleLd } from "@/lib/jsonld";
 
 const study = mcpStudyData();
+const { review } = mcpStudy;
 const base = pageMeta({
   title: mcpStudy.title,
   description: study.metaDescription,
@@ -95,21 +96,66 @@ export default function StateOfMcpSecurityPage() {
         <h2 id="key" className="sr-only">Key figures</h2>
         <dl className="grid gap-4 sm:grid-cols-3">
           {[
-            { c: study.summary.aggregate.e_policy_hook.flag_absent, t: "make no externalized authorization decision" },
-            { c: study.summary.aggregate.a_trifecta_strict.flag_trifecta_ungated, t: "expose an ungated lethal trifecta" },
-            { c: study.summary.aggregate.c_remote_auth.flag_unauthenticated, t: "of remote servers have no inbound authentication" },
+            { c: study.summary.aggregate.a_trifecta_strict.flag_trifecta_ungated, t: "servers flagged for an ungated lethal trifecta" },
+            { c: study.summary.aggregate.c_remote_auth.flag_unauthenticated, t: "remote servers flagged for no inbound authentication" },
+            { c: { n: review.held, of: review.sampled }, t: "sampled flags held up in a later human review" },
           ].map(({ c, t }) => (
             <div key={t} className="panel p-5">
               <dt className="sr-only">{t}</dt>
               <dd>
-                <span className="h2 block">{pct(c)}</span>
-                <span className="mt-2 block text-[15px] text-muted">
-                  {c.n}/{c.of} {t}
-                </span>
+                <span className="h2 block">{c.n} of {c.of}</span>
+                <span className="mt-2 block text-[15px] text-muted">{t}</span>
               </dd>
             </div>
           ))}
         </dl>
+      </section>
+
+      {/* Correction note */}
+      <section aria-labelledby="correction" className="panel mt-6 max-w-4xl p-6 md:p-8">
+        <h2 id="correction" className="eyebrow">Correction · <time dateTime={review.noted}>{review.notedDisplay}</time></h2>
+        <div className="prose mt-5">
+          <p>
+            <strong>Read the counts in this report as scanner flags, not confirmed findings.</strong> After publication
+            I reviewed a random sample of {review.sampled} flags by hand. {review.held} held up,{" "}
+            {review.falsePositive} were false positives and {review.unclear} were unclear.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Check</th><th scope="col">Precision (95% CI)</th><th scope="col">Held</th>
+                <th scope="col">False</th><th scope="col">Unclear</th>
+              </tr>
+            </thead>
+            <tbody>
+              {review.checks.map((c) => (
+                <tr key={c.name}>
+                  <th scope="row">{c.name}</th><td>{`${c.precision} (${c.ci})`}</td><td>{c.held}</td>
+                  <td>{c.falsePositive}</td><td>{c.unclear}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <ul>
+            <li>
+              <strong>The “99 of 100” figure is not verified.</strong> Of the 10 “no policy hook” flags I sampled, one
+              was a false positive and one was unclear. I no longer use that figure as the headline.
+            </li>
+            <li>
+              <strong>The scanner changed in between.</strong> The report uses scanner {review.publishedScanner}. The review
+              measured {review.reviewedScanner}, which fixed several false-positive patterns, so the precision of the
+              published run was not measured directly.
+            </li>
+            <li>
+              <strong>Limits of the review.</strong> I was the only reviewer and I co-author the scanner. Unclear flags are
+              left out of precision, the samples are small, and what the scanner misses has not been measured.
+            </li>
+          </ul>
+          <p>
+            The report text, charts, PDF and Markdown are the original {mcpStudy.dateDisplay} version, unchanged. The{" "}
+            <a href={review.url} rel="noopener">reviewed flags and labels</a> are public.
+          </p>
+        </div>
       </section>
 
       {/* Citation block */}

@@ -252,6 +252,28 @@ export const mcpStudy = {
   benchmarkUrl: "https://github.com/michaelcgood/raivana/tree/main/benchmarks/mcp-top-100",
   remediationUrl: "https://github.com/michaelcgood/raivana/tree/main/benchmarks/mcp-top-100/remediation",
   authzenGuideUrl: "https://michaelcgood.github.io/raivana/authzen/",
+  /**
+   * Human review of a random sample of scanner flags, done after publication. Labels and sample are pinned at
+   * reviewUrl; `python benchmarks/mcp-top-100/precision.py` in that repository reproduces the table.
+   */
+  review: {
+    noted: "2026-12-27",
+    notedDisplay: "December 27, 2026",
+    url: "https://github.com/michaelcgood/raivana/blob/65e24a5b73829dc945e7f0713ea126dd72d7ceca/benchmarks/mcp-top-100/spotcheck-packets/REVIEW.md",
+    publishedScanner: "1.2.0",
+    reviewedScanner: "1.4.0",
+    sampled: 65,
+    held: 49,
+    falsePositive: 13,
+    unclear: 3,
+    checks: [
+      { name: "Lethal-trifecta capabilities", held: 17, falsePositive: 7, unclear: 1, precision: "71%", ci: "51–85%" },
+      { name: "Static credential", held: 8, falsePositive: 2, unclear: 0, precision: "80%", ci: "49–94%" },
+      { name: "Remote authentication gap", held: 8, falsePositive: 1, unclear: 1, precision: "89%", ci: "56–98%" },
+      { name: "Over-broad capability", held: 8, falsePositive: 2, unclear: 0, precision: "80%", ci: "49–94%" },
+      { name: "No policy hook", held: 8, falsePositive: 1, unclear: 1, precision: "89%", ci: "56–98%" },
+    ],
+  },
   disclosure:
     "The author co-authors Raivana (Apache-2.0), the open-source toolkit the scanner and starter packs are built with. Repositories named in the report illustrate patterns; none is ranked or singled out.",
   keywords: [

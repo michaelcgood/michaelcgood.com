@@ -4,12 +4,13 @@ import { guardrails, mcpStudy, person, SITE_URL } from "@/content/site";
 import { pageMeta } from "@/lib/meta";
 import { renderArticle } from "@/lib/markdown";
 import { mcpStudyBody, mcpStudyData } from "@/lib/mcpStudy";
-import { inlineChartSvg, pct } from "@/lib/mcpCharts";
+import { inlineChartSvg } from "@/lib/mcpCharts";
 import JsonLd from "@/components/JsonLd";
 import CopyButton from "@/components/CopyButton";
 import { breadcrumbLd, graph, mcpStudyArticleLd } from "@/lib/jsonld";
 
 const study = mcpStudyData();
+const { review } = mcpStudy;
 const base = pageMeta({
   title: mcpStudy.title,
   description: study.metaDescription,
@@ -90,26 +91,32 @@ export default function StateOfMcpSecurityPage() {
         </div>
       </header>
 
-      {/* Key figures */}
-      <section aria-labelledby="key" className="mt-10 max-w-4xl">
-        <h2 id="key" className="sr-only">Key figures</h2>
-        <dl className="grid gap-4 sm:grid-cols-3">
+      {/* Main finding and key figures */}
+      <section aria-labelledby="finding" className="mt-12 max-w-4xl">
+        <p className="eyebrow">Main finding</p>
+        <h2 id="finding" className="h2 mt-3">{study.headline}</h2>
+        <p className="mt-4 max-w-3xl text-muted">{study.cardText}</p>
+        <dl className="mt-8 grid gap-4 sm:grid-cols-3">
           {[
-            { c: study.summary.aggregate.e_policy_hook.flag_absent, t: "make no externalized authorization decision" },
-            { c: study.summary.aggregate.a_trifecta_strict.flag_trifecta_ungated, t: "expose an ungated lethal trifecta" },
-            { c: study.summary.aggregate.c_remote_auth.flag_unauthenticated, t: "of remote servers have no inbound authentication" },
+            { c: study.summary.aggregate.e_policy_hook.flag_absent, t: "servers flagged for no externalized authorization decision" },
+            { c: study.summary.aggregate.a_trifecta_strict.flag_trifecta_ungated, t: "servers flagged for combining private data, untrusted input and a way to send data out, with no per-tool check" },
+            { c: study.summary.aggregate.c_remote_auth.flag_unauthenticated, t: "remote servers flagged for requiring no authentication" },
           ].map(({ c, t }) => (
             <div key={t} className="panel p-5">
               <dt className="sr-only">{t}</dt>
               <dd>
-                <span className="h2 block">{pct(c)}</span>
-                <span className="mt-2 block text-[15px] text-muted">
-                  {c.n}/{c.of} {t}
-                </span>
+                <span className="h2 block">{c.n} of {c.of}</span>
+                <span className="mt-2 block text-[15px] text-muted">{t}</span>
               </dd>
             </div>
           ))}
         </dl>
+        <p className="mt-4 max-w-3xl text-[15px] text-muted">
+          The totals differ because not every check applies to every server: the scanner could read the tools of{" "}
+          {study.summary.aggregate.a_trifecta_strict.flag_trifecta_ungated.of}, and{" "}
+          {study.summary.aggregate.c_remote_auth.flag_unauthenticated.of} offer remote access. These are scanner results, not
+          confirmed findings. <a href="#accuracy" className="text-accent underline">How accurate is the scanner?</a>
+        </p>
       </section>
 
       {/* Citation block */}
@@ -145,6 +152,7 @@ export default function StateOfMcpSecurityPage() {
           {toc.map((t) => (
             <a key={t.id} href={`#${t.id}`}>{t.text}</a>
           ))}
+          <a href="#accuracy">How accurate is the scanner?</a>
           <a href="#resources">Reproduce &amp; remediate</a>
         </nav>
         <div className="min-w-0">
@@ -173,6 +181,52 @@ export default function StateOfMcpSecurityPage() {
           </div>
 
           <div className="prose" dangerouslySetInnerHTML={{ __html: second.html }} />
+
+          {/* Accuracy note, added after publication */}
+          <section aria-labelledby="accuracy" className="panel mt-16 max-w-[68ch] p-6 md:p-8">
+            <p className="eyebrow">
+              Added <time dateTime={review.noted}>{review.notedDisplay}</time>
+            </p>
+            <h2 id="accuracy" className="h3 mt-3">How accurate is the scanner?</h2>
+            <div className="prose mt-4">
+              <p>
+                I scanned {study.entries} servers with five kinds of check. One server can be flagged more than once, and
+                an updated version of the scanner raised {review.totalFlags} flags in total. I reviewed a random sample of{" "}
+                {review.sampled} by hand: 25 from the lethal-trifecta check and 10 from each of the other four.
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Check</th><th scope="col">Accuracy (95% CI)</th>
+                    <th scope="col">Right / wrong / unclear</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {review.checks.map((c) => (
+                    <tr key={c.name}>
+                      <th scope="row">{c.name}</th><td>{`${c.accuracy} (${c.ci})`}</td>
+                      <td>{`${c.right} / ${c.wrong} / ${c.unclear}`}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p>
+                <strong>What this means for the main finding.</strong> One of the 10 authorization flags I checked was wrong,
+                so 99 is at least one too high. The overall result still holds: most of these servers make no
+                externalized authorization decision.
+              </p>
+              <p>
+                <strong>Limits.</strong> I was the only reviewer, and I co-author the scanner. Accuracy leaves out the unclear
+                flags, and the samples are small. I haven’t measured what the scanner misses. The report uses
+                scanner {review.publishedScanner}; I reviewed flags from {review.reviewedScanner}, which fixed some false alarms. The same
+                99 servers were flagged for authorization in both.
+              </p>
+              <p>
+                The report, charts and PDF are unchanged since {mcpStudy.dateDisplay}.{" "}
+                <a href={review.url} rel="noopener">See every flag I reviewed</a>.
+              </p>
+            </div>
+          </section>
 
           <section aria-labelledby="resources" className="panel mt-16 max-w-[68ch] p-6 md:p-8">
             <h2 id="resources" className="eyebrow">Reproduce &amp; remediate</h2>

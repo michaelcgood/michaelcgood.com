@@ -252,6 +252,27 @@ export const mcpStudy = {
   benchmarkUrl: "https://github.com/michaelcgood/raivana/tree/main/benchmarks/mcp-top-100",
   remediationUrl: "https://github.com/michaelcgood/raivana/tree/main/benchmarks/mcp-top-100/remediation",
   authzenGuideUrl: "https://michaelcgood.github.io/raivana/authzen/",
+  /**
+   * Hand review of a random sample of scanner flags, done after publication. A flag is one check failing on one
+   * server, so a server can have several. Labels and sample are pinned at `url`; that repository's
+   * `python benchmarks/mcp-top-100/precision.py` reproduces the table. The first check is the page's headline.
+   */
+  review: {
+    noted: "2026-12-28",
+    notedDisplay: "December 28, 2026",
+    url: "https://github.com/michaelcgood/raivana/blob/65e24a5b73829dc945e7f0713ea126dd72d7ceca/benchmarks/mcp-top-100/spotcheck-packets/REVIEW.md",
+    publishedScanner: "1.2.0",
+    reviewedScanner: "1.4.0",
+    totalFlags: 317,
+    sampled: 65,
+    checks: [
+      { name: "No externalized authorization", right: 8, wrong: 1, unclear: 1, accuracy: "89%", ci: "56–98%" },
+      { name: "Lethal trifecta", right: 17, wrong: 7, unclear: 1, accuracy: "71%", ci: "51–85%" },
+      { name: "Remote authentication", right: 8, wrong: 1, unclear: 1, accuracy: "89%", ci: "56–98%" },
+      { name: "Long-lived credentials", right: 8, wrong: 2, unclear: 0, accuracy: "80%", ci: "49–94%" },
+      { name: "Over-broad access", right: 8, wrong: 2, unclear: 0, accuracy: "80%", ci: "49–94%" },
+    ],
+  },
   disclosure:
     "The author co-authors Raivana (Apache-2.0), the open-source toolkit the scanner and starter packs are built with. Repositories named in the report illustrate patterns; none is ranked or singled out.",
   keywords: [

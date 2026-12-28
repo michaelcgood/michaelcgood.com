@@ -154,7 +154,7 @@ export function mcpStudyArticleLd() {
     url,
     mainEntityOfPage: url,
     datePublished: mcpStudy.date,
-    dateModified: mcpStudy.date,
+    dateModified: mcpStudy.review.noted,
     inLanguage: "en-US",
     author: { "@id": PERSON_ID },
     publisher: { "@id": PERSON_ID },

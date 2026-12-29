@@ -251,6 +251,10 @@ export default function StateOfMcpSecurityPage() {
                 <Link href={guardrails.path}>Deterministic guardrails at the MCP tool-call boundary</Link>
                 <span className="text-muted">: the enforcement pattern behind the remediation blueprint, with a reproducible demo.</span>
               </li>
+              <li>
+            <a href="https://axorail.com/security/mcp-tool-annotations-and-unauthenticated-exposure/" rel="noopener">Related reading: Axorail on MCP tool annotations and unauthenticated exposure ↗</a>
+            <span className="text-muted">: a complementary client-side view — 97,046 tools on 5,713 unauthenticated endpoints, where missing or misleading readOnlyHint annotations can feed client auto-approval; this study measures the server-side authorization decision behind the call.</span>
+          </li>
             </ul>
           </section>
         </div>

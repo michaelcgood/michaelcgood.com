@@ -392,7 +392,6 @@ can actually do. For MCP gateways that means:
 ## 5. Data, code and citation
 
 - Corpus, scanner, results and spot check: [`benchmarks/mcp-top-100/`](https://github.com/michaelcgood/raivana/tree/main/benchmarks/mcp-top-100)
-- Related reading: [Axorail on MCP tool annotations and unauthenticated exposure](https://axorail.com/security/mcp-tool-annotations-and-unauthenticated-exposure/) — a complementary client-side view: 97,046 tools on 5,713 unauthenticated endpoints, where missing or misleading `readOnlyHint` annotations can feed client auto-approval. This report measures the server-side authorization decision behind the call.
 - Starter packs: [`benchmarks/mcp-top-100/remediation/`](remediation/README.md)
 - Specifications referenced: [OpenID AuthZEN](https://github.com/openid/authzen) (Authorization API 1.0; COAZ
   framework and COAZ-MCP binding; Obligations Core and Standard Types Profile; Access Request and Approval Profile)

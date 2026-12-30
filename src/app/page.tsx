@@ -8,6 +8,7 @@ import {
   guardrails,
   raivana,
   patent,
+  certification,
   career,
   mailto,
   mcpStudy,
@@ -24,7 +25,7 @@ export default function Home() {
       {/* Hero */}
       <section className="container pt-16 pb-14 md:pt-28 md:pb-20" aria-labelledby="hero-title">
         <p className="eyebrow">
-          {person.name} · {person.jobTitle}, {person.org.name}
+          {person.name}, {certification.short} · {person.jobTitle}, {person.org.name}
         </p>
         <h1 id="hero-title" className="display mt-6 max-w-4xl">
           Deterministic Authorization &amp; Governance for AI Agents and Non-Human Identities

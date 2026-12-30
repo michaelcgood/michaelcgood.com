@@ -3,6 +3,7 @@ import {
   person,
   sameAs,
   patent,
+  certification,
   nccoe,
   guardrails,
   mcpStudy,
@@ -49,6 +50,12 @@ export function personLd() {
     memberOf: standards
       .filter((s) => s.id === "OASIS XACML TC")
       .map((s) => ({ "@type": "Organization", name: s.name })),
+    hasCredential: {
+      "@type": "EducationalOccupationalCredential",
+      credentialCategory: "certification",
+      name: `${certification.name} (${certification.short})`,
+      recognizedBy: { "@type": "Organization", ...certification.issuer },
+    },
     subjectOf: [
       {
         "@type": "CreativeWork",

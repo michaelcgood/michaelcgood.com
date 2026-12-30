@@ -31,7 +31,7 @@ export const person = {
   tagline:
     "Deterministic Authorization & Governance for AI Agents and Non-Human Identities",
   summary:
-    "Principal Architect at Vector Access Group and co-creator of Raivana. Twelve-plus years in federal and enterprise identity and access management, including Senior IAM Architect at the Office of the U.S. Senate Sergeant at Arms. Co-inventor of U.S. Patent 10,606,957 B1, contributor to OASIS XACML, and author of AI agent authorization proposals to OpenID AuthZEN and OWASP and of a technical comment to NIST NCCoE.",
+    "Principal Architect at Vector Access Group and co-creator of Raivana. Twelve-plus years in federal and enterprise identity and access management, including Senior IAM Architect at the Office of the U.S. Senate Sergeant at Arms. CISSP since 2016, co-inventor of U.S. Patent 10,606,957 B1, contributor to OASIS XACML, and author of AI agent authorization proposals to OpenID AuthZEN and OWASP and of a technical comment to NIST NCCoE.",
 };
 
 export const links = {
@@ -67,6 +67,14 @@ export const patent = {
     "Method and system for translating natural language policy to logical access control policy",
   role: "Co-inventor",
   url: links.patent,
+};
+
+/** Active certifications only. Remove an entry when it lapses. CISSP: current cycle ends August 31, 2028. */
+export const certification = {
+  short: "CISSP",
+  name: "Certified Information Systems Security Professional",
+  issuer: { name: "ISC2", url: "https://www.isc2.org" },
+  since: "2016",
 };
 
 export const credibilityStrip = [
@@ -403,9 +411,9 @@ export const contributions = [
 
 export const bios = {
   short:
-    "Michael Good is Principal Architect at Vector Access Group and co-creator of Raivana, an open-source tool for deterministic authorization of AI agents and non-human identities. He brings 12+ years of federal and enterprise identity and access management experience, including serving as Senior IAM Architect at the Office of the U.S. Senate Sergeant at Arms, where he governed the identity lifecycle for 12,000+ personnel. He is co-inventor of U.S. Patent 10,606,957 B1, a contributor to the OASIS XACML Technical Committee, and the author of AI agent authorization proposals to OpenID AuthZEN and OWASP and of a technical comment to the NIST NCCoE Software and AI Agent Identity and Authorization project.",
+    "Michael Good, CISSP, is Principal Architect at Vector Access Group and co-creator of Raivana, an open-source tool for deterministic authorization of AI agents and non-human identities. He brings 12+ years of federal and enterprise identity and access management experience, including serving as Senior IAM Architect at the Office of the U.S. Senate Sergeant at Arms, where he governed the identity lifecycle for 12,000+ personnel. He is co-inventor of U.S. Patent 10,606,957 B1, a contributor to the OASIS XACML Technical Committee, and the author of AI agent authorization proposals to OpenID AuthZEN and OWASP and of a technical comment to the NIST NCCoE Software and AI Agent Identity and Authorization project.",
   full: [
-    "Michael Good is Principal Architect at Vector Access Group, where he designs authorization and governance for AI agents, non-human identities and regulated enterprises. He has spent more than twelve years in federal and enterprise identity and access management. As Senior IAM Architect at the Office of the U.S. Senate Sergeant at Arms, he governed the identity lifecycle for more than 12,000 personnel and led a migration of more than 15,000 identities across SailPoint, Okta, Entra ID and PKI. Before that he worked as a zero-trust and attribute-based access control solutions architect on federal, DoD and Intelligence Community programs with Axiomatics, NTT Data Federal and the IRS.",
+    "Michael Good, CISSP, is Principal Architect at Vector Access Group, where he designs authorization and governance for AI agents, non-human identities and regulated enterprises. He has spent more than twelve years in federal and enterprise identity and access management and has held the CISSP certification since 2016. As Senior IAM Architect at the Office of the U.S. Senate Sergeant at Arms, he governed the identity lifecycle for more than 12,000 personnel and led a migration of more than 15,000 identities across SailPoint, Okta, Entra ID and PKI. Before that he worked as a zero-trust and attribute-based access control solutions architect on federal, DoD and Intelligence Community programs with Axiomatics, NTT Data Federal and the IRS.",
     "Michael is co-inventor of U.S. Patent 10,606,957 B1, a method for translating natural-language policy into logical access control policy, and co-creator of Raivana, an open-source tool that compiles reviewed plain-English policy to NGAC, XACML, Cedar and Rego and guards AI agent tool calls over the Model Context Protocol. He contributes to the OASIS XACML Technical Committee, has advisory experience on NIST SP 800-162, and is the author of a technical comment to the NIST NCCoE Software and AI Agent Identity and Authorization project. His proposals to open standards include AI agent session test vectors for OpenID AuthZEN, which another developer independently reproduced, session-aware test cases for the OWASP Agent Control Standard, and policy-as-code controls for the OWASP Non-Human Identities Top 10. He speaks on why LLMs cannot police LLMs, and on making agent authorization deterministic, auditable and verifiable.",
   ],
 };

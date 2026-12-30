@@ -1,4 +1,4 @@
-import { boardPillars, advisoryFaq, links, mailto, person, patent } from "@/content/site";
+import { boardPillars, advisoryFaq, certification, links, mailto, person, patent } from "@/content/site";
 import { pageMeta } from "@/lib/meta";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, faqLd, graph } from "@/lib/jsonld";
@@ -29,8 +29,9 @@ export default function Advisory() {
         </h1>
         <p className="lede mt-6 max-w-2xl">
           For VC and PE operating partners, startup founders and enterprise boards that need a
-          practitioner who has governed identity for the U.S. Senate, holds security IP, and
-          works on the standards that will define AI agent authorization.
+          practitioner who has governed identity for the U.S. Senate, is a CISSP
+          and patent co-inventor, and works on the standards that will define AI agent
+          authorization.
         </p>
         <div className="mt-8">
           <a href={mailto("Board / advisory inquiry")} className="btn-primary">
@@ -92,6 +93,9 @@ export default function Advisory() {
           </div>
           <p className="mono mt-8 text-[13px] text-muted">
             {patent.short} · Co-inventor · {patent.title}
+          </p>
+          <p className="mono mt-2 text-[13px] text-muted">
+            {certification.short} · {certification.issuer.name} · Certified since {certification.since}
           </p>
         </div>
       </section>

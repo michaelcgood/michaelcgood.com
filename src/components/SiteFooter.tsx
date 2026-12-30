@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { links, person, patent, nav, LINKEDIN_URL, ORCID_URL, ORCID_ID } from "@/content/site";
+import { FEED_PATH } from "@/lib/meta";
 
 export default function SiteFooter() {
   return (
@@ -21,6 +22,9 @@ export default function SiteFooter() {
                 <Link href={n.href}>{n.label}</Link>
               </li>
             ))}
+            <li>
+              <a href={FEED_PATH}>RSS</a>
+            </li>
             <li>
               <a href="/llms.txt">llms.txt</a>
             </li>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { nccoe, guardrails, mcpStudy, devsecops, owasp, patent, standards, links, raivana } from "@/content/site";
+import { nccoe, guardrails, mcpStudy, devsecops, contributions, patent, standards, links, raivana } from "@/content/site";
 import { mcpStudyData } from "@/lib/mcpStudy";
 import { pageMeta } from "@/lib/meta";
 import JsonLd from "@/components/JsonLd";
@@ -9,7 +9,7 @@ import { Card, SectionHeading, Tag } from "@/components/ui";
 export const metadata = pageMeta({
   title: "Standards & Research",
   description:
-    "Michael Good on AI agent and NHI authorization: the State of MCP Security (2026) study, NIST NCCoE technical comment, deterministic MCP guardrails, OWASP NHI and Agentic Top 10 work, OASIS XACML and U.S. Patent 10,606,957 B1.",
+    "Michael Good on AI agent and NHI authorization: the State of MCP Security (2026) study, NIST NCCoE technical comment, deterministic MCP guardrails, proposals to OpenID AuthZEN and OWASP, OASIS XACML and U.S. Patent 10,606,957 B1.",
   path: "/research/",
   og: "research",
 });
@@ -22,7 +22,7 @@ export default function Research() {
         <p className="eyebrow">Standards &amp; Research</p>
         <h1 className="h1 mt-4 max-w-3xl">Standards work for authorizing agents and non-human identities</h1>
         <p className="lede mt-6 max-w-2xl">
-          Technical input to NIST, contributions to OWASP and OASIS, and an open reference
+          Technical input to NIST, OpenID AuthZEN, OWASP and OASIS, and an open reference
           implementation anyone can run to reproduce the results.
         </p>
       </header>
@@ -80,11 +80,11 @@ export default function Research() {
         </Link>
       </section>
 
-      <section className="section" aria-labelledby="owasp">
+      <section className="section" aria-labelledby="contributions">
         <div className="container">
-          <SectionHeading id="owasp" eyebrow="OWASP" title="Active contributions" />
+          <SectionHeading id="contributions" eyebrow="Open standards" title="Shaping how AI agents are authorized" />
           <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {owasp.map((o) => (
+            {contributions.map((o) => (
               <article key={o.id} className="card">
                 <div className="flex items-center justify-between gap-4">
                   <p className="mono text-[12px] uppercase tracking-wider text-accent">{o.id}</p>
@@ -98,7 +98,7 @@ export default function Research() {
                   ))}
                 </ul>
                 <a href={o.url} rel="noopener" className="card-cta mt-6">
-                  OWASP project page ↗
+                  {o.linkLabel} ↗
                 </a>
               </article>
             ))}

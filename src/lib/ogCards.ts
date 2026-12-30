@@ -7,7 +7,7 @@ export const ogCards = {
   },
   research: {
     kicker: "Standards & Research",
-    title: "NIST NCCoE, OWASP NHI & Agentic Top 10, OASIS XACML",
+    title: "NIST NCCoE, OpenID AuthZEN, OWASP and OASIS XACML",
     alt: "Michael Good: standards and research",
   },
   nccoe: {

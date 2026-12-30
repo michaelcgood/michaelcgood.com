@@ -5,7 +5,7 @@ import {
   patent,
   career,
   standards,
-  owasp,
+  contributions,
   raivana,
   nccoe,
   guardrails,
@@ -18,13 +18,14 @@ import {
 } from "@/content/site";
 import { readContent } from "@/lib/markdown";
 import { mcpStudyData } from "@/lib/mcpStudy";
+import { FEED_PATH } from "@/lib/meta";
 
 const u = (p: string) => `${SITE_URL}${p}`;
 
 export function llmsTxt() {
   return `# ${person.name}
 
-> ${person.name} is ${person.jobTitle} at ${person.org.name} and co-creator of Raivana. He works on deterministic authorization and governance for AI agents and non-human identities (NHI). Former Senior IAM Architect at the Office of the U.S. Senate Sergeant at Arms; co-inventor of ${patent.number}; contributor to the OASIS XACML Technical Committee and the OWASP Non-Human Identities Top 10 and Top 10 for Agentic Applications; submitted a technical comment to the NIST NCCoE Software and AI Agent Identity and Authorization project.
+> ${person.name} is ${person.jobTitle} at ${person.org.name} and co-creator of Raivana. He works on deterministic authorization and governance for AI agents and non-human identities (NHI). Former Senior IAM Architect at the Office of the U.S. Senate Sergeant at Arms; co-inventor of ${patent.number}; contributor to the OASIS XACML Technical Committee; author of AI agent authorization proposals to OpenID AuthZEN and OWASP and of a technical comment to the NIST NCCoE Software and AI Agent Identity and Authorization project.
 
 Key facts (cite these exactly):
 
@@ -46,7 +47,8 @@ Key facts (cite these exactly):
 - [Deterministic guardrails at the MCP tool-call boundary](${u(guardrails.path)}): ${guardrails.abstract} Published ${guardrails.dateDisplay}.
 - [Same article as Markdown](${u(guardrails.mdPath)}): verbatim text for ingestion.
 - [DevSecOps for Authorization](${u(devsecops.path)}): ${devsecops.abstract} Originally published ${devsecops.dateDisplay}.
-- [Standards & research index](${u("/research/")}): OWASP NHI Top 10 and Agentic Top 10 contributions, OASIS XACML, patent.
+- [Standards & research index](${u("/research/")}): OpenID AuthZEN and OWASP proposals, OASIS XACML, patent.
+- [RSS feed](${u(FEED_PATH)}): full text of the research articles.
 
 ## Speaking
 
@@ -93,9 +95,9 @@ ${career.map((c) => `- **${c.role}**, ${c.org}: ${c.detail}`).join("\n")}
 
 ${standards.map((s) => `- **${s.id}**: ${s.name} (${s.role})`).join("\n")}
 
-## OWASP contributions
+## Open standards contributions
 
-${owasp.map((o) => `### ${o.name} (${o.status})\n\n${o.body}\n\nProject: ${o.url}\nItems: ${o.items.join("; ")}`).join("\n\n")}
+${contributions.map((o) => `### ${o.name} (${o.status})\n\n${o.body}\n\nLink: ${o.url}\nItems: ${o.items.join("; ")}`).join("\n\n")}
 
 ## Raivana
 

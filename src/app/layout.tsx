@@ -6,7 +6,7 @@ import SiteFooter from "@/components/SiteFooter";
 import JsonLd from "@/components/JsonLd";
 import { SITE_URL, person } from "@/content/site";
 import { graph, personLd, websiteLd } from "@/lib/jsonld";
-import { ogImages } from "@/lib/meta";
+import { feedAlternate, ogImages } from "@/lib/meta";
 
 const serif = Source_Serif_4({
   variable: "--font-serif",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   publisher: person.name,
   alternates: {
     canonical: "/",
-    types: { "text/plain": [{ url: "/llms.txt", title: "llms.txt" }] },
+    types: { ...feedAlternate, "text/plain": [{ url: "/llms.txt", title: "llms.txt" }] },
   },
   openGraph: {
     title,

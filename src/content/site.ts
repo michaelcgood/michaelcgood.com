@@ -31,7 +31,7 @@ export const person = {
   tagline:
     "Deterministic Authorization & Governance for AI Agents and Non-Human Identities",
   summary:
-    "Principal Architect at Vector Access Group and co-creator of Raivana. Twelve-plus years in federal and enterprise identity and access management, including Senior IAM Architect at the Office of the U.S. Senate Sergeant at Arms. Co-inventor of U.S. Patent 10,606,957 B1 and contributor to OASIS XACML and OWASP work, with a technical comment submitted to NIST NCCoE on AI agent identity and authorization.",
+    "Principal Architect at Vector Access Group and co-creator of Raivana. Twelve-plus years in federal and enterprise identity and access management, including Senior IAM Architect at the Office of the U.S. Senate Sergeant at Arms. Co-inventor of U.S. Patent 10,606,957 B1, contributor to OASIS XACML, and author of AI agent authorization proposals to OpenID AuthZEN and OWASP and of a technical comment to NIST NCCoE.",
 };
 
 export const links = {
@@ -41,6 +41,8 @@ export const links = {
   patent: "https://patents.google.com/patent/US10606957B1",
   orcid: ORCID_URL,
   vag: "https://vectoraccessgroup.com",
+  authzenVectors: "https://github.com/openid/authzen/issues/823",
+  owaspAcsProposal: "https://github.com/GenAI-Security-Project/agent-control-standard/issues/886",
   owaspNhi: "https://owasp.org/www-project-non-human-identities-top-10/",
   owaspAgentic:
     "https://genai.owasp.org/initiatives/agentic-security-initiative/",
@@ -71,7 +73,7 @@ export const credibilityStrip = [
   "Former U.S. Senate Senior IAM Architect",
   "U.S. Patent 10,606,957 B1",
   "OASIS XACML TC",
-  "Submitted technical comment to NIST NCCoE",
+  "NIST, AuthZEN & OWASP submissions",
 ];
 
 export const career = [
@@ -114,17 +116,27 @@ export const standards = [
   {
     id: "NIST NCCoE",
     name: "Software and AI Agent Identity and Authorization",
-    role: "Submitted technical comment",
+    role: "Author, technical comment",
+  },
+  {
+    id: "OpenID AuthZEN",
+    name: "Authorization API",
+    role: "Author, proposed AI agent session test vectors",
+  },
+  {
+    id: "OWASP ACS",
+    name: "OWASP Agent Control Standard",
+    role: "Author, proposed session-state test cases",
   },
   {
     id: "OWASP NHI Top 10",
     name: "OWASP Non-Human Identities Top 10",
-    role: "Contributor",
+    role: "Author, policy-as-code proposals",
   },
   {
     id: "OWASP ASI",
     name: "OWASP Top 10 for Agentic Applications",
-    role: "Contributor",
+    role: "Author, authorization patterns for ASI02 and ASI03",
   },
 ];
 
@@ -144,8 +156,8 @@ export const pillars = [
   {
     n: "03",
     title: "Standards & Open-Source Leadership",
-    body: "Contributions to OASIS XACML and the OWASP NHI and Agentic Top 10, plus a technical comment to NIST NCCoE, backed by an open, reproducible reference implementation.",
-    tags: ["OASIS", "NIST NCCoE", "OWASP", "Apache-2.0"],
+    body: "Contributor to OASIS XACML and author of AI agent authorization proposals to OpenID AuthZEN, OWASP and NIST NCCoE, backed by an open, reproducible reference implementation.",
+    tags: ["OASIS", "OpenID AuthZEN", "NIST NCCoE", "OWASP"],
   },
 ];
 
@@ -327,36 +339,74 @@ export const upstream = [
     date: "December 2026",
     url: "https://github.com/langgenius/dify-plugins/pull/4374",
   },
+  {
+    project: "Awesome Cybersecurity Agentic AI",
+    detail: "Raivana added to the tools list.",
+    date: "December 2026",
+    url: "https://github.com/raphabot/awesome-cybersecurity-agentic-ai/pull/201",
+  },
 ];
 
-export const owasp = [
+/**
+ * Work proposed to open standards projects. A `status` or `body` may only claim what the linked record shows;
+ * change "Proposed" to "Merged" or "Accepted" when a maintainer does that.
+ */
+export const contributions = [
+  {
+    id: "OpenID AuthZEN",
+    name: "Test vectors for AI agent sessions",
+    url: links.authzenVectors,
+    linkLabel: "Read the AuthZEN discussion",
+    status: "Independently reproduced",
+    items: ["AuthZEN 1.0", "Session state across tool calls", "Timeouts and cancellations"],
+    summary:
+      "Authored test vectors for deciding an AI agent's next call from what its session has already done. Another developer ran them independently and matched the results.",
+    body: "Authored request and response test vectors for an OpenID AuthZEN decision point that authorizes AI agent tool calls, including sequences where a call is refused because of what the session already did. Another developer replayed them independently and matched every expected response. Proposed for the AuthZEN repository in pull request #829.",
+  },
+  {
+    id: "OWASP Agent Control Standard",
+    name: "Session-aware test cases for agent control",
+    url: links.owaspAcsProposal,
+    linkLabel: "Read the proposal",
+    status: "Proposed",
+    items: ["Private data + untrusted input + external egress", "One attack case, three controls"],
+    summary:
+      "Proposed session-aware test cases for OWASP's Agent Control Standard, to stop AI agents leaking private data.",
+    body: "Proposed four test cases that check whether an agent guard remembers what a session has already done: it must refuse an external send after the agent has read private data and untrusted content, and still allow the safe variants.",
+  },
   {
     id: "OWASP NHI Top 10",
     name: "OWASP Non-Human Identities Top 10",
     url: links.owaspNhi,
-    status: "Submitted",
+    linkLabel: "OWASP project page",
+    status: "Proposed",
     items: ["NHI1:2025 Improper Offboarding", "NHI2:2025 Secret Leakage"],
-    body: "Proposed Raivana for the project's Detection Resources index (pull request #47, open) and proposed Cedar and OPA/Rego policy-as-code remediation examples (issue #48, open) for NHI1:2025 (Improper Offboarding) and NHI2:2025 (Secret Leakage).",
+    summary:
+      "Author of policy-as-code proposals for the OWASP Non-Human Identities Top 10.",
+    body: "Author of policy-as-code proposals that turn Top 10 risks into enforceable Cedar and OPA/Rego controls, starting with NHI1:2025 (Improper Offboarding) and NHI2:2025 (Secret Leakage) in issue #48. Also proposed Raivana for the project's Detection Resources index in pull request #47.",
   },
   {
     id: "OWASP ASI",
     name: "OWASP Top 10 for Agentic Applications",
     url: links.owaspAgentic,
-    status: "Active",
+    linkLabel: "OWASP project page",
+    status: "Article published",
     items: [
       "ASI02: Tool Misuse and Exploitation",
       "ASI03: Identity and Privilege Abuse",
     ],
-    body: "Authored deterministic Model Context Protocol (MCP) tool-call authorization patterns addressing ASI02 (Tool Misuse and Exploitation) and ASI03 (Identity and Privilege Abuse), backed by Raivana's offline demo-trifecta reference implementation.",
+    summary:
+      "Author of deterministic tool-call authorization patterns for ASI02 and ASI03.",
+    body: "Authored deterministic Model Context Protocol (MCP) tool-call authorization patterns addressing ASI02 (Tool Misuse and Exploitation) and ASI03 (Identity and Privilege Abuse), published on this site and backed by Raivana's offline demo-trifecta reference implementation.",
   },
 ];
 
 export const bios = {
   short:
-    "Michael Good is Principal Architect at Vector Access Group and co-creator of Raivana, an open-source tool for deterministic authorization of AI agents and non-human identities. He brings 12+ years of federal and enterprise identity and access management experience, including serving as Senior IAM Architect at the Office of the U.S. Senate Sergeant at Arms, where he governed the identity lifecycle for 12,000+ personnel. He is co-inventor of U.S. Patent 10,606,957 B1, a contributor to the OASIS XACML Technical Committee and the OWASP Non-Human Identities and Agentic Top 10 projects, and the author of a technical comment to the NIST NCCoE Software and AI Agent Identity and Authorization project.",
+    "Michael Good is Principal Architect at Vector Access Group and co-creator of Raivana, an open-source tool for deterministic authorization of AI agents and non-human identities. He brings 12+ years of federal and enterprise identity and access management experience, including serving as Senior IAM Architect at the Office of the U.S. Senate Sergeant at Arms, where he governed the identity lifecycle for 12,000+ personnel. He is co-inventor of U.S. Patent 10,606,957 B1, a contributor to the OASIS XACML Technical Committee, and the author of AI agent authorization proposals to OpenID AuthZEN and OWASP and of a technical comment to the NIST NCCoE Software and AI Agent Identity and Authorization project.",
   full: [
     "Michael Good is Principal Architect at Vector Access Group, where he designs authorization and governance for AI agents, non-human identities and regulated enterprises. He has spent more than twelve years in federal and enterprise identity and access management. As Senior IAM Architect at the Office of the U.S. Senate Sergeant at Arms, he governed the identity lifecycle for more than 12,000 personnel and led a migration of more than 15,000 identities across SailPoint, Okta, Entra ID and PKI. Before that he worked as a zero-trust and attribute-based access control solutions architect on federal, DoD and Intelligence Community programs with Axiomatics, NTT Data Federal and the IRS.",
-    "Michael is co-inventor of U.S. Patent 10,606,957 B1, a method for translating natural-language policy into logical access control policy, and co-creator of Raivana, an open-source tool that compiles reviewed plain-English policy to NGAC, XACML, Cedar and Rego and guards AI agent tool calls over the Model Context Protocol. He contributes to the OASIS XACML Technical Committee, has advisory experience on NIST SP 800-162, contributes to the OWASP Non-Human Identities Top 10 and Top 10 for Agentic Applications, and submitted a technical comment to the NIST NCCoE Software and AI Agent Identity and Authorization project. He speaks on why LLMs cannot police LLMs, and on making agent authorization deterministic, auditable and verifiable.",
+    "Michael is co-inventor of U.S. Patent 10,606,957 B1, a method for translating natural-language policy into logical access control policy, and co-creator of Raivana, an open-source tool that compiles reviewed plain-English policy to NGAC, XACML, Cedar and Rego and guards AI agent tool calls over the Model Context Protocol. He contributes to the OASIS XACML Technical Committee, has advisory experience on NIST SP 800-162, and is the author of a technical comment to the NIST NCCoE Software and AI Agent Identity and Authorization project. His proposals to open standards include AI agent session test vectors for OpenID AuthZEN, which another developer independently reproduced, session-aware test cases for the OWASP Agent Control Standard, and policy-as-code controls for the OWASP Non-Human Identities Top 10. He speaks on why LLMs cannot police LLMs, and on making agent authorization deterministic, auditable and verifiable.",
   ],
 };
 

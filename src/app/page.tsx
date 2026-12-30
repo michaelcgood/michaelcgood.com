@@ -12,6 +12,7 @@ import {
   mailto,
   mcpStudy,
   upstream,
+  contributions,
 } from "@/content/site";
 import { mcpStudyData } from "@/lib/mcpStudy";
 import { Card, SectionHeading, Tag } from "@/components/ui";
@@ -53,6 +54,35 @@ export default function Home() {
             <li key={c}>{c}</li>
           ))}
         </ul>
+      </section>
+
+      {/* Open standards */}
+      <section className="container pt-20" aria-labelledby="standards">
+        <SectionHeading
+          id="standards"
+          eyebrow="Open standards"
+          title="Shaping how AI agents are authorized"
+          intro="Technical input to the bodies writing the rules for agent identity and access."
+        />
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
+          <Card
+            href={nccoe.path}
+            kicker="NIST NCCoE"
+            title="Technical comment on AI agent identity & authorization"
+            cta="Read the submission"
+          >
+            Per-call authorization, delegation-chain intersection, policy as compiled and
+            verified code, and decisions as replayable evidence.
+          </Card>
+          {contributions.slice(0, 2).map((c) => (
+            <Card key={c.id} href={c.url} kicker={c.id} title={c.name} cta={c.linkLabel}>
+              {c.summary}
+            </Card>
+          ))}
+        </div>
+        <p className="mt-6 text-[15px]">
+          <Link href="/research/#contributions">All standards work, including the OWASP Top 10 projects →</Link>
+        </p>
       </section>
 
       {/* Pillars */}
@@ -108,15 +138,6 @@ export default function Home() {
               and session taint. Same injected agent: 3 records exfiltrated without it, 0 with it.
             </Card>
             <Card
-              href={nccoe.path}
-              kicker={`NIST NCCoE · ${nccoe.dateDisplay}`}
-              title="Technical comment on AI agent identity & authorization"
-              cta="Read the submission"
-            >
-              Per-call authorization, delegation-chain intersection, policy as compiled and
-              verified code, and decisions as replayable evidence.
-            </Card>
-            <Card
               href={links.raivanaReport}
               kicker={`Raivana · ${raivana.license}`}
               title="Live Raivana audit report"
@@ -124,15 +145,17 @@ export default function Home() {
             >
               {raivana.summary}
             </Card>
-            <Card
-              href={links.vag}
-              kicker="Vector Access Group"
-              title="Enterprise IAM architecture & audits"
-              cta="Visit Vector Access Group"
-            >
-              Architecture audits, policy-as-code and AI agent authorization engagements for
-              enterprises and regulated organizations.
-            </Card>
+            <div className="grid md:col-span-2">
+              <Card
+                href={links.vag}
+                kicker="Vector Access Group"
+                title="Enterprise IAM architecture & audits"
+                cta="Visit Vector Access Group"
+              >
+                Architecture audits, policy-as-code and AI agent authorization engagements for
+                enterprises and regulated organizations.
+              </Card>
+            </div>
           </div>
           <h3 className="h3 mt-14">Merged upstream</h3>
           <ul className="mt-5 divide-y divide-[var(--rule)] border-y border-rule">
